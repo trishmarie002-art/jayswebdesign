@@ -23,6 +23,10 @@ import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Admin from "./pages/Admin";
 import StateArea from "./pages/StateArea";
+import TexasCityPage, { TexasCitiesPage } from "./pages/TexasCityPage";
+import { texasCities } from "./data/texasCities";
+import { useParams } from "react-router-dom";
+function LocationPage(){const {slug}=useParams<{slug:string}>();return texasCities.some(c=>c.slug===slug)?<TexasCityPage/>:<StateArea/>;}
 import ServiceAreas from "./pages/ServiceAreas";
 import ReferralRewards from "./pages/ReferralRewards";
 import PortfolioPage from "./pages/PortfolioPage";
@@ -147,7 +151,8 @@ export default function App() {
               <Route path="/service-areas" element={<ServiceAreas />} />
               <Route path="/referral-rewards" element={<ReferralRewards />} />
               <Route path="/admin" element={<Admin />} />
-              <Route path="/:slug" element={<StateArea />} />
+              <Route path="/texas-cities" element={<TexasCitiesPage />} />
+              <Route path="/:slug" element={<LocationPage />} />
             </Routes>
           </main>
           <Footer />

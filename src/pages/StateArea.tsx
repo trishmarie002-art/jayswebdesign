@@ -195,6 +195,7 @@ export default function StateArea() {
         </div>
       </section>
 
+      {area.state === "Texas" && <section className="py-12 text-center bg-gray-50"><h2 className="text-3xl font-bold mb-5">Web Design in 971 Texas Cities</h2><Link to="/texas-cities" className="btn-primary inline-block px-7 py-4 rounded-xl font-bold">Browse All Texas Cities</Link></section>}
       <Portfolio />
       <Reviews />
 

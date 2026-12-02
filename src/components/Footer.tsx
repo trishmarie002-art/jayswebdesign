@@ -8,6 +8,7 @@ export default function Footer() {
 
   const quickLinks = [
     { name: "Home", href: "/" },
+    { name: "Texas Cities", href: "/texas-cities" },
     { name: "About", href: "/about" },
     { name: "FAQ", href: "/faq" },
     { name: "Services", href: "/#services" },
