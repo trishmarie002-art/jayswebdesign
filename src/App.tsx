@@ -17,7 +17,6 @@ import Footer from "./components/Footer";
 import PriceEstimator from "./components/PriceEstimator";
 import MobileContactBar from "./components/MobileContactBar";
 import ReferralRewardsSection from "./components/ReferralRewardsSection";
-import DomainSearch from "./components/DomainSearch";
 
 // Pages
 import Blog from "./pages/Blog";
@@ -53,7 +52,7 @@ function HomePage() {
       <Hero />
       <About />
       <Services />
-      <DomainSearch />
+
       <PriceEstimator />
       <ReferralRewardsSection />
       <WhyChooseUs />
