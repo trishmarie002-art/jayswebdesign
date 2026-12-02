@@ -27,7 +27,8 @@ import StateArea from "./pages/StateArea";
 import ServiceAreas from "./pages/ServiceAreas";
 import ReferralRewards from "./pages/ReferralRewards";
 import PortfolioPage from "./pages/PortfolioPage";
-import { AboutPage, IndustriesPage, FAQPage, ContactPage } from "./pages/InfoPages";
+import { AboutPage, FAQPage, ContactPage } from "./pages/InfoPages";
+import IndustriesPage from "./pages/IndustriesPage";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
