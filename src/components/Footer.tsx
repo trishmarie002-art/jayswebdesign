@@ -8,12 +8,14 @@ export default function Footer() {
 
   const quickLinks = [
     { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+    { name: "FAQ", href: "/faq" },
     { name: "Services", href: "/#services" },
-    { name: "Industries", href: "/#industries" },
-    { name: "Portfolio", href: "/#portfolio" },
+    { name: "Industries", href: "/industries" },
+    { name: "Portfolio", href: "/portfolio" },
     { name: "Blog", href: "/blog" },
     { name: "Referral Rewards", href: "/referral-rewards" },
-    { name: "Contact", href: "/#contact" },
+    { name: "Contact", href: "/contact" },
   ];
 
   return (

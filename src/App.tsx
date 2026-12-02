@@ -27,6 +27,7 @@ import StateArea from "./pages/StateArea";
 import ServiceAreas from "./pages/ServiceAreas";
 import ReferralRewards from "./pages/ReferralRewards";
 import PortfolioPage from "./pages/PortfolioPage";
+import { AboutPage, IndustriesPage, FAQPage, ContactPage } from "./pages/InfoPages";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -137,6 +138,10 @@ export default function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/portfolio" element={<PortfolioPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/industries" element={<IndustriesPage />} />
+              <Route path="/faq" element={<FAQPage />} />
+              <Route path="/contact" element={<ContactPage />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:id" element={<BlogPost />} />
               <Route path="/service-areas" element={<ServiceAreas />} />

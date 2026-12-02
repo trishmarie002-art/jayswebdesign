@@ -106,7 +106,7 @@ export default function FAQ() {
         <div className="mt-16 text-center">
           <p className="text-gray-500 mb-6 italic">Still have questions? I'm here to help.</p>
           <a
-            href="#contact"
+            href="/contact"
             className="inline-flex items-center gap-2 text-blue-600 font-bold border-b-2 border-blue-600 pb-1 hover:text-blue-700 transition-colors"
           >
             Contact me directly

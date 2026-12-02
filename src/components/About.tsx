@@ -66,7 +66,7 @@ export default function About() {
               </div>
 
               <a
-                href="#contact"
+                href="/contact"
                 className="inline-block bg-black hover:bg-gray-800 text-white px-8 py-4 rounded-xl font-bold transition-all w-full sm:w-auto text-center"
               >
                 Learn More About My Work
