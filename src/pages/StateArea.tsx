@@ -5,6 +5,7 @@ import { CheckCircle2, MapPin, Phone, ArrowRight } from "lucide-react";
 import { stateAreas } from "../data/stateAreas";
 import Portfolio from "../components/Portfolio";
 import Reviews from "../components/Reviews";
+import ContactForm from "../components/ContactForm";
 
 export default function StateArea() {
   const { slug } = useParams<{ slug: string }>();
@@ -86,13 +87,14 @@ export default function StateArea() {
               <Phone size={19} />
               Call (830) 290-5856
             </a>
-            <Link to="/#contact" className="bg-white text-black hover:bg-gray-100 px-8 py-4 rounded-xl font-bold inline-flex items-center justify-center gap-2">
+            <Link to="#contact" className="bg-white text-black hover:bg-gray-100 px-8 py-4 rounded-xl font-bold inline-flex items-center justify-center gap-2">
               Request a Free Quote
               <ArrowRight size={18} />
             </Link>
           </div>
         </div>
       </section>
+      <ContactForm key={area.slug} serviceArea={area.state} />
 
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4 md:px-6 max-w-6xl">
@@ -207,7 +209,7 @@ export default function StateArea() {
             <p className="text-blue-100 text-lg mt-5 max-w-2xl mx-auto">
               Tell us about your business and receive a practical website recommendation based on your goals and budget.
             </p>
-            <Link to="/#contact" className="inline-flex items-center gap-2 bg-white text-blue-600 px-8 py-4 rounded-xl font-bold mt-8 hover:bg-blue-50 transition-colors">
+            <Link to="#contact" className="inline-flex items-center gap-2 bg-white text-blue-600 px-8 py-4 rounded-xl font-bold mt-8 hover:bg-blue-50 transition-colors">
               Get Your Free Consultation
               <ArrowRight size={18} />
             </Link>
