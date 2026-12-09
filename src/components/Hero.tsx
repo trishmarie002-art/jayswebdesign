@@ -24,7 +24,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-black/30" />
       </div>
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10 pt-32 pb-12 md:pt-40 md:pb-14 lg:pt-56 lg:pb-32">
+      <div className={`container mx-auto px-4 md:px-6 relative z-10 pb-12 md:pb-14 lg:pb-32 ${Date.now() < Date.parse("2026-12-13T00:00:00-06:00") ? "pt-60 md:pt-52 lg:pt-64" : "pt-32 md:pt-40 lg:pt-56"}`}>
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
