@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { Code, Search, Settings, Wrench, Layout, Palette, ChevronRight } from "lucide-react";
 
@@ -80,6 +81,7 @@ export default function Services() {
             </motion.div>
           ))}
         </div>
+        <div className="flex flex-wrap justify-center gap-4 mt-10"><Link to="/services" className="btn-primary px-7 py-4 rounded-xl font-bold">Explore All 12 Services</Link><Link to="/website-audit" className="border border-blue-600 text-blue-700 px-7 py-4 rounded-xl font-bold">Free Website Audit</Link></div>
       </div>
     </section>
   );
