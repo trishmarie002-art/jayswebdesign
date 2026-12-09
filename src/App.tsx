@@ -33,6 +33,8 @@ import PortfolioPage from "./pages/PortfolioPage";
 import { AboutPage, FAQPage, ContactPage } from "./pages/InfoPages";
 import IndustriesPage from "./pages/IndustriesPage";
 import IndustryPage from "./pages/IndustryPage";
+import ServicePage from "./pages/ServicePage";
+import WebsiteAudit from "./pages/WebsiteAudit";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -144,6 +146,9 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/portfolio" element={<PortfolioPage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/services" element={<ServicePage />} />
+              <Route path="/services/:service" element={<ServicePage />} />
+              <Route path="/website-audit" element={<WebsiteAudit />} />
               <Route path="/industries" element={<IndustriesPage />} />
               <Route path="/industries/:industry" element={<IndustryPage />} />
               <Route path="/faq" element={<FAQPage />} />
