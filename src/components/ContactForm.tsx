@@ -4,7 +4,7 @@ import { Send, CheckCircle, AlertCircle, Loader2, Phone, Mail, Globe, MessageSqu
 import { useForm, ValidationError } from '@formspree/react';
 import { saveLead } from "../services/leadService";
 
-export default function ContactForm() {
+export default function ContactForm({ serviceArea }: { serviceArea?: string } = {}) {
   const [state, handleFormspreeSubmit] = useForm('mqegywzr');
   const [formData, setFormData] = useState({
     name: "",
@@ -29,7 +29,7 @@ export default function ContactForm() {
         websiteType: formData.websiteType,
         email: formData.email,
         website: formData.website,
-        projectDescription: formData.message,
+        projectDescription: serviceArea ? `Service area: ${serviceArea}\n${formData.message}` : formData.message,
         source: "contact_form"
       });
 
@@ -49,7 +49,7 @@ export default function ContactForm() {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-24 bg-black relative overflow-hidden">
+    <section id="contact" className="scroll-mt-56 py-20 md:py-24 bg-black relative overflow-hidden">
       {/* Background Glows */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/20 blur-[120px] rounded-full -z-0" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-900/20 blur-[120px] rounded-full -z-0" />
@@ -61,10 +61,10 @@ export default function ContactForm() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="text-blue-500 font-bold tracking-widest uppercase text-sm">Free Site Review</span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mt-3 mb-6 font-display tracking-tight leading-tight">Ready for a Strategy Chat?</h2>
+            <span className="text-blue-500 font-bold tracking-widest uppercase text-sm">{serviceArea ? "Free Website Quote" : "Free Site Review"}</span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mt-3 mb-6 font-display tracking-tight leading-tight">{serviceArea ? `Get Your Free Website Quote — ${serviceArea}` : "Ready for a Strategy Chat?"}</h2>
             <p className="text-gray-400 max-w-2xl mx-auto text-base md:text-lg">
-              Stop settling for average. Speak directly with the designer and let's build a digital presence that actually moves the needle for your business.
+              {serviceArea ? "Tell us about your business. No payment required. No obligation." : "Stop settling for average. Speak directly with the designer and let’s build a digital presence that actually moves the needle for your business."}
             </p>
           </motion.div>
         </div>
@@ -125,6 +125,7 @@ export default function ContactForm() {
           {/* Right Side - Form */}
           <div className="lg:w-2/3 p-8 md:p-16">
             <form onSubmit={handleSubmit} className="space-y-6 md:space-y-8">
+              {serviceArea && <input type="hidden" name="serviceArea" value={serviceArea} />}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                 <div className="space-y-2 md:space-y-3">
                   <label className="text-[10px] md:text-sm font-bold text-gray-400 uppercase tracking-widest ml-1">Full Name</label>
@@ -221,7 +222,7 @@ export default function ContactForm() {
               <div className="space-y-2 md:space-y-3">
                 <label className="text-[10px] md:text-sm font-bold text-gray-400 uppercase tracking-widest ml-1">What’s the #1 thing you want your new website to achieve?</label>
                 <textarea
-                  required
+                  required={!serviceArea}
                   id="message"
                   name="message"
                   rows={4}
@@ -242,7 +243,7 @@ export default function ContactForm() {
                   <Loader2 className="animate-spin" />
                 ) : (
                   <>
-                    Submit Form
+                    {serviceArea ? "Get My FREE Website Quote" : "Submit Form"}
                     <Send size={22} />
                   </>
                 )}
