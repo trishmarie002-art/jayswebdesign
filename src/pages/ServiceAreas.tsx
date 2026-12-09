@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowRight, MapPin } from "lucide-react";
 import { stateAreas } from "../data/stateAreas";
+import ContactForm from "../components/ContactForm";
 
 export default function ServiceAreas() {
   return (
@@ -21,6 +22,7 @@ export default function ServiceAreas() {
           </p>
         </div>
       </section>
+      <ContactForm serviceArea="Nationwide" />
 
       <section className="py-20 md:py-24">
         <div className="container mx-auto px-4 md:px-6 max-w-6xl">
