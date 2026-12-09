@@ -47,6 +47,22 @@
     {
       "source": "/texas-cities",
       "destination": "/index.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/services/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/website-audit",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/industries/:path*",
+      "destination": "/index.html"
     }
   ]
 }
