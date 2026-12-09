@@ -55,6 +55,7 @@ function ScrollToTop() {
 function HomePage() {
   return (
     <>
+      <Helmet><link rel="canonical" href="https://jayswebdesignservices.com/" /></Helmet>
       <Hero />
       <About />
       <Services />
@@ -93,7 +94,7 @@ export default function App() {
             <meta name="twitter:description" content="Need cheap &amp; affordable Web design in TX? Jay's Web Design Service is the best choice when looking for top quality affordable Web design in TX." />
             <meta name="twitter:image" content="https://pub-a35884625cfe400d9088764a7f0e49e0.r2.dev/Jay%27s%20Web%20Design%20Services/logo-removebg-preview.png" />
             <meta name="google-site-verification" content="google3d9d936012e1e974" />
-            <link rel="canonical" href="https://jayswebdesignservices.com/" />
+
             <script type="application/ld+json">
               {`
                 {
