@@ -19,6 +19,7 @@ export default function StateArea() {
     return <Navigate to="/service-areas" replace />;
   }
 
+  const metaDescription = `Need a professional website? Get affordable, mobile-friendly web design for your ${area.state} business. Request your free quote today. Call or text 830-290-5856.`;
   const canonical = `https://jayswebdesignservices.com/${area.slug}`;
   const relatedAreas = stateAreas.filter((item) => item.slug !== area.slug);
 
@@ -26,13 +27,13 @@ export default function StateArea() {
     <div className="min-h-screen bg-white">
       <Helmet>
         <title>{pageTitle}</title>
-        <meta name="description" content={area.metaDescription} />
+        <meta name="description" content={metaDescription} />
         <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={area.metaDescription} />
+        <meta property="og:description" content={metaDescription} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
         <meta name="twitter:title" content={pageTitle} />
-        <meta name="twitter:description" content={area.metaDescription} />
+        <meta name="twitter:description" content={metaDescription} />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="canonical" href={canonical} />
         <script type="application/ld+json">
@@ -41,7 +42,7 @@ export default function StateArea() {
             "@type": "Service",
             name: area.title,
             serviceType: "Web design and website development",
-            description: area.metaDescription,
+            description: metaDescription,
             url: canonical,
             areaServed: {
               "@type": "State",
