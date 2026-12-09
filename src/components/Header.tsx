@@ -8,6 +8,7 @@ import { Link, useLocation } from "react-router-dom";
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
+  { name: "Services", href: "/services" },
   { name: "Industries", href: "/industries" },
   { name: "Portfolio", href: "/portfolio" },
   { name: "FAQ", href: "/faq" },
@@ -31,7 +32,7 @@ export default function Header() {
 
   const isLinkActive = (href: string) => {
     if (href === "/") return location.pathname === "/";
-    return location.pathname === href;
+    return location.pathname === href || location.pathname.startsWith(href + "/");
   };
 
   return (
@@ -58,7 +59,7 @@ export default function Header() {
             <Logo light size="md" className="scale-105 md:scale-110 origin-left" />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -80,7 +81,7 @@ export default function Header() {
           </nav>
 
           <button
-            className="md:hidden text-white p-2"
+            className="lg:hidden text-white p-2"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X size={28} /> : <Menu size={28} />}
@@ -94,7 +95,7 @@ export default function Header() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-black border-t border-gray-800 overflow-hidden"
+            className="lg:hidden bg-black border-t border-gray-800 overflow-hidden"
           >
             <div className="container mx-auto px-4 py-6 flex flex-col gap-4">
               {navLinks.map((link) => (
