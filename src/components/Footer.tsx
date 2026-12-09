@@ -2,6 +2,7 @@ import { Mail, Phone, MapPin, Facebook, Lock } from "lucide-react";
 import Logo from "./Logo";
 import { Link } from "react-router-dom";
 import { stateAreas } from "../data/stateAreas";
+import { servicePages } from "../data/servicePages";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -11,7 +12,8 @@ export default function Footer() {
     { name: "Texas Cities", href: "/texas-cities" },
     { name: "About", href: "/about" },
     { name: "FAQ", href: "/faq" },
-    { name: "Services", href: "/#services" },
+    { name: "Services", href: "/services" },
+    { name: "Free Website Audit", href: "/website-audit" },
     { name: "Industries", href: "/industries" },
     { name: "Portfolio", href: "/portfolio" },
     { name: "Blog", href: "/blog" },
@@ -61,17 +63,10 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-bold mb-6">My Services</h4>
             <ul className="space-y-4">
-              {[
-                "Affordable Web Design in TX",
-                "SEO Optimization",
-                "Website Maintenance",
-                "Website Repair",
-                "Logo Design",
-                "Ad Flyer Design",
-              ].map((service) => (
-                <li key={service}>
-                  <Link to="/#services" className="text-gray-500 hover:text-blue-500 transition-colors">
-                    {service}
+              {servicePages.map((service) => (
+                <li key={service.slug}>
+                  <Link to={"/services/"+service.slug} className="text-gray-500 hover:text-blue-500 transition-colors">
+                    {service.name}
                   </Link>
                 </li>
               ))}
