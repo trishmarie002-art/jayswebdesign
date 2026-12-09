@@ -8,7 +8,7 @@ export default function ServiceAreas() {
     <div className="pt-24 min-h-screen bg-gray-50">
       <Helmet>
         <title>Web Design Service Areas | Jay's Web Design Services</title>
-        <meta name="description" content="Explore affordable web design services for small businesses across all 50 United States." />
+        <meta name="description" content="Need a professional website? Get affordable, mobile-friendly web design for your business nationwide. Request your free quote today. Call or text 830-290-5856." />
         <link rel="canonical" href="https://jayswebdesignservices.com/service-areas" />
       </Helmet>
 
