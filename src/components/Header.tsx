@@ -43,6 +43,15 @@ export default function Header() {
           : "bg-transparent py-3 md:py-4"
       )}
     >
+      {Date.now() < Date.parse("2026-12-13T00:00:00-06:00") && (
+        <div className={cn("bg-red-700 text-white text-center px-3 py-2 mb-2", scrolled ? "-mt-2" : "-mt-3 md:-mt-4")}>
+          <Link to="/contact" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs sm:text-sm font-bold">
+            <span>🎄 END OF THE YEAR SALE — 5-PAGE WEBSITE ONLY $150!</span>
+            <span className="font-medium">$25/mo hosting · Ends Dec. 12</span>
+            <span className="rounded-full bg-white text-red-800 px-3 py-1 motion-safe:animate-pulse">Claim Your Deal →</span>
+          </Link>
+        </div>
+      )}
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
