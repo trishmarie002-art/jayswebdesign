@@ -10,6 +10,87 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+{
+  "id": "how-much-does-a-5-page-website-cost",
+  "title": "How much does a 5-page website cost?",
+  "category": "Website Pricing",
+  "excerpt": "A five-page website starts at $440 without SEO or $500 with basic SEO using our regular price estimator.",
+  "date": "December 2026",
+  "author": "Jay",
+  "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2400&auto=format&fit=crop",
+  "content": "A five-page website starts at $440 without SEO or $500 with basic SEO using our regular price estimator.\n\n## What should business owners know?\n\nChoose Home, About, Services, Projects or Reviews, and Contact. A dedicated service page can replace a gallery if that service is your main source of income. Custom bookings, stores and integrations may require a separate quote. Confirm hosting and domain costs before approving your project.\n\n## Examples from our portfolio\n\nExplore Plumb Daddy Plumbing and Pure View Cleaning Solutions in our [website design portfolio](/portfolio). These are design examples, not claims about individual project prices, delivery times or lead results.\n\n## Get a personalized website quote\n\n[Use our website price estimator](/#estimate) or [request a free quote](/contact). Call or text **830-290-5856** to discuss your business and budget."
+},
+{
+  "id": "who-builds-affordable-websites-in-texas",
+  "title": "Who builds affordable websites in Texas?",
+  "category": "Texas Web Design",
+  "excerpt": "Jay's Web Design Services builds affordable, mobile-friendly websites remotely for businesses across Texas.",
+  "date": "December 2026",
+  "author": "Jay",
+  "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2400&auto=format&fit=crop",
+  "content": "Jay's Web Design Services builds affordable, mobile-friendly websites remotely for businesses across Texas.\n\n## What should business owners know?\n\nOur regular estimator starts at $150 for a one-page website without SEO. Look for a designer with relevant completed projects, clear pricing, domain ownership terms and a straightforward support process. We can organize pages around the real communities your business serves. [Find your Texas city](/texas-cities).\n\n## Examples from our portfolio\n\nExplore Plumb Daddy Plumbing and Rush Wheels & Tires in our [website design portfolio](/portfolio). These are design examples, not claims about individual project prices, delivery times or lead results.\n\n## Get a personalized website quote\n\n[Use our website price estimator](/#estimate) or [request a free quote](/contact). Call or text **830-290-5856** to discuss your business and budget."
+},
+{
+  "id": "business-website-under-500",
+  "title": "Can I get a business website for under $500?",
+  "category": "Website Pricing",
+  "excerpt": "Yes. Our regular estimator lists one-page websites from $150, three-page websites from $250 and five-page websites from $440 without SEO.",
+  "date": "December 2026",
+  "author": "Jay",
+  "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2400&auto=format&fit=crop",
+  "content": "Yes. Our regular estimator lists one-page websites from $150, three-page websites from $250 and five-page websites from $440 without SEO.\n\n## What should business owners know?\n\nWith basic SEO, these packages are $180, $350 and $500 respectively. Prioritize clear services, real photos and easy contact options before adding complex features. Hosting, domain fees and maintenance should be confirmed separately; a design fee under $500 is not necessarily an annual cost under $500.\n\n## Examples from our portfolio\n\nExplore Lio's Handyman Services and Pure View Cleaning Solutions in our [website design portfolio](/portfolio). These are design examples, not claims about individual project prices, delivery times or lead results.\n\n## Get a personalized website quote\n\n[Use our website price estimator](/#estimate) or [request a free quote](/contact). Call or text **830-290-5856** to discuss your business and budget."
+},
+{
+  "id": "monthly-website-hosting-cost",
+  "title": "How much does monthly website hosting cost?",
+  "category": "Website Hosting",
+  "excerpt": "Hosting is a recurring cost that keeps your website online. Our December 2026 promotional offer lists hosting at $25 per month.",
+  "date": "December 2026",
+  "author": "Jay",
+  "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2400&auto=format&fit=crop",
+  "content": "Hosting is a recurring cost that keeps your website online. Our December 2026 promotional offer lists hosting at $25 per month.\n\n## What should business owners know?\n\nConfirm the current rate in your written quote. Hosting differs from maintenance: our regular estimator lists optional maintenance at $60 per month. Ask about SSL, backups, renewal fees, domain ownership, support and migration before choosing a plan. A store may have different hosting needs than a simple service website.\n\n## Examples from our portfolio\n\nExplore Texas Stitchworx and Plumb Daddy Plumbing in our [website design portfolio](/portfolio). These are design examples, not claims about individual project prices, delivery times or lead results.\n\n## Get a personalized website quote\n\n[Use our website price estimator](/#estimate) or [request a free quote](/contact). Call or text **830-290-5856** to discuss your business and budget."
+},
+{
+  "id": "how-long-does-it-take-to-build-a-website",
+  "title": "How long does it take to build a website?",
+  "category": "Website Design Process",
+  "excerpt": "A straightforward business website may be ready in as little as 72 hours, depending on scope, materials and approvals.",
+  "date": "December 2026",
+  "author": "Jay",
+  "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2400&auto=format&fit=crop",
+  "content": "A straightforward business website may be ready in as little as 72 hours, depending on scope, materials and approvals.\n\n## What should business owners know?\n\nOur 72-hour build option is not a guarantee for every project. The process includes agreeing on pages, collecting content, designing, reviewing, checking mobile layouts and preparing for launch. Send your logo, service list, photos, business information and domain access early. Custom integrations or delayed approvals can extend the timeline.\n\n## Examples from our portfolio\n\nExplore Rush Wheels & Tires and Reycom Combat Gym in our [website design portfolio](/portfolio). These are design examples, not claims about individual project prices, delivery times or lead results.\n\n## Get a personalized website quote\n\n[Use our website price estimator](/#estimate) or [request a free quote](/contact). Call or text **830-290-5856** to discuss your business and budget."
+},
+{
+  "id": "do-i-need-a-website-if-i-have-facebook",
+  "title": "Do I need a website if I have a Facebook page?",
+  "category": "Small Business Marketing",
+  "excerpt": "Most businesses benefit from both: Facebook helps reach an audience, while a website provides a dedicated place for services, quotes and contact information.",
+  "date": "December 2026",
+  "author": "Jay",
+  "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2400&auto=format&fit=crop",
+  "content": "Most businesses benefit from both: Facebook helps reach an audience, while a website provides a dedicated place for services, quotes and contact information.\n\n## What should business owners know?\n\nA website lets you organize information around customer questions, create service pages and build organic search visibility without relying entirely on social media. Add your website link to your Facebook profile and direct interested visitors to your quote form. Start with a simple site if you have a limited budget.\n\n## Examples from our portfolio\n\nExplore Pure View Cleaning Solutions in our [website design portfolio](/portfolio). These are design examples, not claims about individual project prices, delivery times or lead results.\n\n## Get a personalized website quote\n\n[Use our website price estimator](/#estimate) or [request a free quote](/contact). Call or text **830-290-5856** to discuss your business and budget."
+},
+{
+  "id": "what-should-a-contractors-website-include",
+  "title": "What should a contractor's website include?",
+  "category": "Contractor Web Design",
+  "excerpt": "A contractor website should include clear services, real job photos, genuine reviews, service areas, contact buttons and a simple quote form.",
+  "date": "December 2026",
+  "author": "Jay",
+  "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2400&auto=format&fit=crop",
+  "content": "A contractor website should include clear services, real job photos, genuine reviews, service areas, contact buttons and a simple quote form.\n\n## What should business owners know?\n\nUse dedicated pages for your main services, show real before-and-after photos when available, and explain where you work. Include qualifications only when accurate. Ask for a customer's name, contact information, job location and brief project description. Make call and text buttons easy to reach on a phone.\n\n## Examples from our portfolio\n\nExplore Plumb Daddy Plumbing and Lio's Handyman Services in our [website design portfolio](/portfolio). These are design examples, not claims about individual project prices, delivery times or lead results.\n\n## Get a personalized website quote\n\n[Use our website price estimator](/#estimate) or [request a free quote](/contact). Call or text **830-290-5856** to discuss your business and budget."
+},
+{
+  "id": "why-isnt-my-website-generating-leads",
+  "title": "Why isn't my website generating leads?",
+  "category": "Lead Generation",
+  "excerpt": "A website may fail to generate leads because too few relevant people visit, the offer is unclear, or contacting the business is difficult.",
+  "date": "December 2026",
+  "author": "Jay",
+  "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2400&auto=format&fit=crop",
+  "content": "A website may fail to generate leads because too few relevant people visit, the offer is unclear, or contacting the business is difficult.\n\n## What should business owners know?\n\nCheck Google Search Console for impressions and clicks, then review traffic, mobile usability and calls to action. Submit a test inquiry to verify delivery. If traffic is low, improve relevant content and search visibility. If visitors arrive but leave, simplify the form, clarify your offer and show genuine examples of work. Measure successful submissions rather than button clicks.\n\n## Examples from our portfolio\n\nExplore Pure View Cleaning Solutions and Lio's Handyman Services in our [website design portfolio](/portfolio). These are design examples, not claims about individual project prices, delivery times or lead results.\n\n## Get a personalized website quote\n\n[Use our website price estimator](/#estimate) or [request a free quote](/contact). Call or text **830-290-5856** to discuss your business and budget."
+},
+
   {
     id: "why-affordable-web-design-in-tx-is-important",
     title: "Why Affordable Web Design in TX Is Important",
