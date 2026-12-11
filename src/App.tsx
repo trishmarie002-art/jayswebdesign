@@ -35,6 +35,12 @@ import IndustryPage from "./pages/IndustryPage";
 import ServicePage from "./pages/ServicePage";
 import WebsiteAudit from "./pages/WebsiteAudit";
 
+function PublicSiteChrome({ position }: { position: "header" | "footer" }) {
+  const { pathname } = useLocation();
+  if (pathname.replace(/\/+$/, "").toLowerCase() === "/admin") return null;
+  return position === "header" ? <Header /> : <><Footer /><MobileContactBar /></>;
+}
+
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
@@ -140,7 +146,7 @@ export default function App() {
             </script>
           </Helmet>
 
-          <Header />
+          <PublicSiteChrome position="header" />
           <main>
             <Routes>
               <Route path="/" element={<HomePage />} />
@@ -162,8 +168,7 @@ export default function App() {
               <Route path="/:slug" element={<LocationPage />} />
             </Routes>
           </main>
-          <Footer />
-          <MobileContactBar />
+          <PublicSiteChrome position="footer" />
         </div>
       </Router>
     </HelmetProvider>
