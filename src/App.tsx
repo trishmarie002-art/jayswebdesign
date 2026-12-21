@@ -15,7 +15,6 @@ import ContactForm from "./components/ContactForm";
 import Footer from "./components/Footer";
 import PriceEstimator from "./components/PriceEstimator";
 import MobileContactBar from "./components/MobileContactBar";
-import ReferralRewardsSection from "./components/ReferralRewardsSection";
 
 // Pages
 import Blog from "./pages/Blog";
@@ -67,7 +66,7 @@ function HomePage() {
       <Services />
 
       <PriceEstimator />
-      <ReferralRewardsSection />
+
       <WhyChooseUs />
       <Reviews />
       <Portfolio />
