@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/best-affordable-web-design-service-in-the-united-states",
+      "destination": "/location-html/best-affordable-web-design-service-in-the-united-states.html"
+    },
+    {
       "source": "/referral-rewards",
       "destination": "/index.html"
     },

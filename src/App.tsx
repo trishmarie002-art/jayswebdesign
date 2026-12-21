@@ -33,6 +33,8 @@ import IndustriesPage from "./pages/IndustriesPage";
 import IndustryPage from "./pages/IndustryPage";
 import ServicePage from "./pages/ServicePage";
 import WebsiteAudit from "./pages/WebsiteAudit";
+import NationwideWebDesign from "./pages/NationwideWebDesign";
+import { nationwideWebDesign } from "./data/nationwideWebDesign";
 
 function PublicSiteChrome({ position }: { position: "header" | "footer" }) {
   const { pathname } = useLocation();
@@ -149,6 +151,7 @@ export default function App() {
           <main>
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path={"/"+nationwideWebDesign.slug} element={<NationwideWebDesign />} />
               <Route path="/portfolio" element={<PortfolioPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/services" element={<ServicePage />} />

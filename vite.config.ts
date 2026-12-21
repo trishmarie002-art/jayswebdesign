@@ -4,6 +4,7 @@ import path from 'path';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { texasCities } from './src/data/texasCities';
 import { stateAreas } from './src/data/stateAreas';
+import { nationwideWebDesign } from './src/data/nationwideWebDesign';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
@@ -22,10 +23,11 @@ export default defineConfig(() => {
           const label = city.name === 'Reno' ? city.name+' ('+city.county+' County)' : city.name;
           pages.set(city.slug,{title:'Cheap & Affordable Web Design in '+label+' TX',description:'Need a professional website? Get affordable, mobile-friendly web design for your '+label+', Texas business. Request your free quote today. Call or text 830-290-5856.'});
         }
+        pages.set(nationwideWebDesign.slug, {title:nationwideWebDesign.title, description:nationwideWebDesign.description});
         const dir=path.join(dist,'location-html');
         mkdirSync(dir,{recursive:true});
         for (const [slug,meta] of pages) {
-          if (!/^affordable-web-design-in-[a-z0-9-]+$/.test(slug)) throw new Error('Invalid location slug: '+slug);
+          if (slug !== nationwideWebDesign.slug && !/^affordable-web-design-in-[a-z0-9-]+$/.test(slug)) throw new Error('Invalid location slug: '+slug);
           const canonical=origin+'/'+slug;
           const html=template.replace(/<title>[\s\S]*?<\/title>/i,()=>'<title>'+escape(meta.title)+'</title>')
             .replace(/<meta\s+(?:name|property)="(?:description|og:description|twitter:description)"\s+content="[^"]*"\s*\/?>/gi,tag=>tag.replace(/content="[^"]*"/i,()=> 'content="'+escape(meta.description)+'"'))

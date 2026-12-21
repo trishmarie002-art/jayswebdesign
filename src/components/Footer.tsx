@@ -13,6 +13,7 @@ export default function Footer() {
     { name: "About", href: "/about" },
     { name: "FAQ", href: "/faq" },
     { name: "Services", href: "/services" },
+    { name: "Nationwide Web Design", href: "/best-affordable-web-design-service-in-the-united-states" },
     { name: "Free Website Audit", href: "/website-audit" },
     { name: "Industries", href: "/industries" },
     { name: "Portfolio", href: "/portfolio" },
