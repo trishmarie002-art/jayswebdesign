@@ -4,6 +4,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { motion } from "motion/react";
 import { MapPin, Phone, MessageCircle, ArrowRight, CheckCircle2, Layout, Search, Smartphone, Settings, Wrench, Palette } from "lucide-react";
 import { texasCities } from "../data/texasCities";
+import { promoTitle } from "../data/promoTitles";
 import Portfolio from "../components/Portfolio";
 import Reviews from "../components/Reviews";
 import ContactForm from "../components/ContactForm";
@@ -28,13 +29,13 @@ export function TexasCitiesPage(){
  const [query,setQuery]=useState("");
  const term=query.trim().toLowerCase();
  const list=texasCities.filter(c=>(c.name+" "+c.county).toLowerCase().includes(term));
- return <><Meta title="Texas City Web Design Service Areas | Jay's Web Design Services" description="Need a professional website? Get affordable, mobile-friendly web design for your Texas business. Request your free quote today. Call or text 830-290-5856." path="texas-cities"/><section className="relative bg-black text-white pt-48 md:pt-56 pb-20 text-center px-5 overflow-hidden"><HeroBackdrop/><div className="relative z-10"><span className="inline-flex gap-2 items-center text-blue-400 font-bold uppercase tracking-widest text-sm mb-5"><MapPin size={16}/> Texas Service Areas</span><h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold font-display tracking-tight">Affordable Web Design <span className="text-blue-500">Across Texas</span></h1><p className="mt-6 text-gray-300 text-lg">Find your city among {texasCities.length} Texas service areas. Remote website design for local businesses statewide.</p><Actions/></div></section><ContactForm serviceArea="Texas"/><section className="py-20 md:py-24 max-w-6xl mx-auto px-5"><h2 className="text-3xl md:text-4xl font-extrabold font-display tracking-tight mb-6">Find your Texas city</h2><input type="search" aria-label="Search city or county" placeholder="Search city or county" value={query} onChange={e=>setQuery(e.target.value)} className="border border-gray-300 rounded-xl px-5 py-4 w-full max-w-xl"/><p className="my-5 text-gray-600">{list.length} cities</p><div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">{list.map(c=><Link key={c.slug} to={"/"+c.slug} className="group bg-gray-50 border border-gray-100 rounded-2xl p-5 hover:bg-white hover:border-blue-500/30 hover:shadow-xl transition-all"><span className="font-bold text-blue-700">{c.name}</span><span className="block text-sm text-gray-600">{c.county} County</span></Link>)}</div></section></>;
+ return <><Meta title={promoTitle("Texas City Web Design Service Areas")} description="Need a professional website? Get affordable, mobile-friendly web design for your Texas business. Request your free quote today. Call or text 830-290-5856." path="texas-cities"/><section className="relative bg-black text-white pt-48 md:pt-56 pb-20 text-center px-5 overflow-hidden"><HeroBackdrop/><div className="relative z-10"><span className="inline-flex gap-2 items-center text-blue-400 font-bold uppercase tracking-widest text-sm mb-5"><MapPin size={16}/> Texas Service Areas</span><h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold font-display tracking-tight">Affordable Web Design <span className="text-blue-500">Across Texas</span></h1><p className="mt-6 text-gray-300 text-lg">Find your city among {texasCities.length} Texas service areas. Remote website design for local businesses statewide.</p><Actions/></div></section><ContactForm serviceArea="Texas"/><section className="py-20 md:py-24 max-w-6xl mx-auto px-5"><h2 className="text-3xl md:text-4xl font-extrabold font-display tracking-tight mb-6">Find your Texas city</h2><input type="search" aria-label="Search city or county" placeholder="Search city or county" value={query} onChange={e=>setQuery(e.target.value)} className="border border-gray-300 rounded-xl px-5 py-4 w-full max-w-xl"/><p className="my-5 text-gray-600">{list.length} cities</p><div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">{list.map(c=><Link key={c.slug} to={"/"+c.slug} className="group bg-gray-50 border border-gray-100 rounded-2xl p-5 hover:bg-white hover:border-blue-500/30 hover:shadow-xl transition-all"><span className="font-bold text-blue-700">{c.name}</span><span className="block text-sm text-gray-600">{c.county} County</span></Link>)}</div></section></>;
 }
 export default function TexasCityPage(){
  const {slug}=useParams<{slug:string}>();const c=texasCities.find(x=>x.slug===slug);
  if(!c)return <Navigate to="/texas-cities" replace/>;
  const label=c.name==="Reno"?c.name+" ("+c.county+" County)":c.name;
- const title="Cheap & Affordable Web Design in "+label+" TX";
+ const title="Affordable Web Design in "+label+" TX";
  const desc=`Need a professional website? Get affordable, mobile-friendly web design for your ${label}, Texas business. Request your free quote today. Call or text 830-290-5856.`;
  const related=texasCities.filter(x=>x.county===c.county&&x.slug!==c.slug).slice(0,12);
  const faqs=[
@@ -45,7 +46,7 @@ export default function TexasCityPage(){
  ["Can you add call buttons and quote forms?","Yes. We can integrate mobile call and text buttons, contact forms and other features based on how customers hire your business."]
  ];
  return <div className="min-h-screen bg-white">
- <Meta title={title} description={desc} path={c.slug}/>
+ <Meta title={promoTitle(title)} description={desc} path={c.slug}/>
  <Helmet><script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"Service",name:title,serviceType:"Website design",url:base+c.slug,areaServed:{"@type":"City",name:c.name,containedInPlace:{"@type":"State",name:"Texas"}},provider:{"@type":"Organization",name:business,url:base,telephone:"+18302905856"}})}</script></Helmet>
  <section className="relative min-h-[520px] lg:min-h-[680px] flex items-center bg-black text-white pt-48 md:pt-56 pb-20 overflow-hidden">
  <HeroBackdrop/>

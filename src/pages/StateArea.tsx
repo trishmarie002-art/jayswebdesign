@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { CheckCircle2, MapPin, Phone, ArrowRight } from "lucide-react";
 import { stateAreas } from "../data/stateAreas";
+import { promoTitle } from "../data/promoTitles";
 import Portfolio from "../components/Portfolio";
 import Reviews from "../components/Reviews";
 import ContactForm from "../components/ContactForm";
@@ -11,7 +12,7 @@ export default function StateArea() {
   const { slug } = useParams<{ slug: string }>();
   const area = stateAreas.find((item) => item.slug === slug);
 
-  const pageTitle = area ? `Cheap & Affordable Web Design in ${area.state}` : "";
+  const pageTitle = area ? promoTitle(`Affordable Web Design in ${area.state}`) : "";
   useEffect(() => {
     if (pageTitle) document.title = pageTitle;
   }, [pageTitle]);

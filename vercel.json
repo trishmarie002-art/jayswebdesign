@@ -10,7 +10,7 @@
     },
     {
       "source": "/service-areas",
-      "destination": "/index.html"
+      "destination": "/location-html/service-areas.html"
     },
     {
       "source": "/affordable-web-design-in-:state",
@@ -50,11 +50,59 @@
     },
     {
       "source": "/texas-cities",
-      "destination": "/index.html"
+      "destination": "/location-html/texas-cities.html"
     },
     {
       "source": "/services",
-      "destination": "/index.html"
+      "destination": "/location-html/services.html"
+    },
+    {
+      "source": "/services/affordable-website-design",
+      "destination": "/location-html/services--affordable-website-design.html"
+    },
+    {
+      "source": "/services/website-redesign",
+      "destination": "/location-html/services--website-redesign.html"
+    },
+    {
+      "source": "/services/website-repair",
+      "destination": "/location-html/services--website-repair.html"
+    },
+    {
+      "source": "/services/website-maintenance",
+      "destination": "/location-html/services--website-maintenance.html"
+    },
+    {
+      "source": "/services/website-hosting",
+      "destination": "/location-html/services--website-hosting.html"
+    },
+    {
+      "source": "/services/seo-services",
+      "destination": "/location-html/services--seo-services.html"
+    },
+    {
+      "source": "/services/aeo-services",
+      "destination": "/location-html/services--aeo-services.html"
+    },
+    {
+      "source": "/services/geo-services",
+      "destination": "/location-html/services--geo-services.html"
+    },
+    {
+      "source": "/services/ecommerce-development",
+      "destination": "/location-html/services--ecommerce-development.html"
+    },
+    {
+      "source": "/services/landing-page-design",
+      "destination": "/location-html/services--landing-page-design.html"
+    },
+    {
+      "source": "/services/custom-crm-development",
+      "destination": "/location-html/services--custom-crm-development.html"
+    },
+    {
+      "source": "/services/logo-design",
+      "destination": "/location-html/services--logo-design.html"
     },
     {
       "source": "/services/:path*",
