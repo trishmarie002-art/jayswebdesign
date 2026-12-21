@@ -74,7 +74,7 @@ export default function Header() {
     const phone = String(data.get("phone") || "").trim();
     const businessName = String(data.get("businessName") || "").trim();
     if (!name || !email || !phone || !businessName) { setDealStatus("error"); return; }
-    const message = "End-of-Year Website Blowout — $199 five-page website + $25/month hosting. Offer ends December 31, 2026. Requested from " + location.pathname;
+    const message = "End-of-Year Website Blowout — $150 five-page website + $25/month hosting. Offer ends December 31, 2026. Requested from " + location.pathname;
     setDealStatus("sending");
     const [adminResult, emailResult] = await Promise.allSettled([
       saveLead({ name, email, phone, businessName, websiteType: "Business Site", projectDescription: message, source: "contact_form" }),
@@ -125,7 +125,7 @@ export default function Header() {
         <div className={cn("bg-gradient-to-r from-slate-950 via-blue-950 to-slate-950 border-b border-amber-300/30 text-white text-center px-2 sm:px-4 py-2 mb-2", scrolled ? "-mt-2" : "-mt-3 md:-mt-4")}>
           <button ref={dealButton} type="button" onClick={openDeal} className="mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs sm:text-sm font-semibold focus-visible:outline-2 focus-visible:outline-amber-300 rounded">
             <span className="text-amber-300 font-extrabold">🔥 END-OF-YEAR WEBSITE BLOWOUT</span>
-            <span>5-page website <strong className="text-amber-300">$199</strong> + $25/mo hosting · Ends Dec. 31</span>
+            <span>5-page website <strong className="text-amber-300">$150</strong> + $25/mo hosting · Ends Dec. 31</span>
             <span className="rounded-full bg-amber-300 text-slate-950 px-3 py-1 font-extrabold hover:bg-amber-200">Claim Your Deal →</span>
           </button>
         </div>
@@ -137,7 +137,7 @@ export default function Header() {
             <div className="text-center pt-3">
               <p className="text-amber-300 text-xs font-extrabold tracking-wider uppercase mb-2">End-of-Year Website Blowout</p>
               <h2 id="deal-title" className="font-display text-2xl sm:text-3xl font-extrabold leading-tight">Get a Professional 5-Page Website</h2>
-              <p className="text-amber-300 text-5xl font-extrabold my-2">$199</p>
+              <p className="text-amber-300 text-5xl font-extrabold my-2">$150</p>
               <p className="text-white font-semibold">Just $25/month for hosting</p>
               <p className="text-slate-300 text-xs mt-2">Mobile-friendly · SEO-ready · Custom design</p>
               <p className="text-amber-200 text-xs mt-2 font-semibold">Offer ends December 31, 2026.</p>
@@ -163,7 +163,7 @@ export default function Header() {
                     </label>
                   ))}
                 </div>
-                <button type="submit" disabled={dealStatus === "sending"} className="w-full rounded-xl bg-amber-300 hover:bg-amber-200 disabled:opacity-60 px-4 py-3 font-extrabold text-slate-950 transition-colors">{dealStatus === "sending" ? "Sending your request…" : "Claim My $199 Website Deal"}</button>
+                <button type="submit" disabled={dealStatus === "sending"} className="w-full rounded-xl bg-amber-300 hover:bg-amber-200 disabled:opacity-60 px-4 py-3 font-extrabold text-slate-950 transition-colors">{dealStatus === "sending" ? "Sending your request…" : "Claim My $150 Website Deal"}</button>
                 {dealStatus === "error" && <p role="alert" className="text-sm text-red-300">Your request could not be sent. Please try again or call <a className="underline" href="tel:8302905856">(830) 290-5856</a>.</p>}
                 <p className="text-center text-xs text-slate-300">No payment required to submit. We'll contact you about your website.</p>
               </form>
