@@ -8,12 +8,12 @@ import Logo from "./Logo";
 import { Link, useLocation } from "react-router-dom";
 
 const OFFER_END = Date.parse("2027-01-01T00:00:00-06:00");
-const OFFER_SESSION_KEY = "jay-end-of-year-2026-offer";
-function offerSeen() {
-  try { return sessionStorage.getItem(OFFER_SESSION_KEY) === "1"; } catch { return false; }
+const OFFER_SUBMITTED_KEY = "jay-end-of-year-2026-offer-submitted";
+function offerSubmitted() {
+  try { return sessionStorage.getItem(OFFER_SUBMITTED_KEY) === "1"; } catch { return false; }
 }
-function markOfferSeen() {
-  try { sessionStorage.setItem(OFFER_SESSION_KEY, "1"); } catch { /* storage may be disabled */ }
+function markOfferSubmitted() {
+  try { sessionStorage.setItem(OFFER_SUBMITTED_KEY, "1"); } catch { /* storage may be disabled */ }
 }
 
 const navLinks = [
@@ -34,25 +34,35 @@ export default function Header() {
   const [dealStatus, setDealStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const dealDialog = useRef<HTMLDialogElement>(null);
   const dealButton = useRef<HTMLButtonElement>(null);
+  const shownForPage = useRef(false);
+  const submittedOffer = useRef(offerSubmitted());
 
   const openDeal = () => {
     if (Date.now() >= OFFER_END) return;
     setIsOpen(false);
-    markOfferSeen();
+    shownForPage.current = true;
     if (dealDialog.current && !dealDialog.current.open) dealDialog.current.showModal();
   };
 
   useEffect(() => {
     if (!dealActive) return;
     const expiry = window.setTimeout(() => setDealActive(false), Math.max(0, OFFER_END - Date.now()));
+    return () => window.clearTimeout(expiry);
+  }, [dealActive]);
+
+  // A new public page starts its own popup timer; hash navigation does not.
+  useEffect(() => {
+    shownForPage.current = false;
+    if (dealDialog.current?.open) dealDialog.current.close();
+    if (!dealActive || submittedOffer.current || offerSubmitted()) return;
     const popup = window.setTimeout(() => {
-      if (!offerSeen() && Date.now() < OFFER_END && dealDialog.current && !dealDialog.current.open) {
-        markOfferSeen();
+      if (!shownForPage.current && !submittedOffer.current && Date.now() < OFFER_END && dealDialog.current && !dealDialog.current.open) {
+        shownForPage.current = true;
         dealDialog.current.showModal();
       }
     }, 7000);
-    return () => { window.clearTimeout(expiry); window.clearTimeout(popup); };
-  }, [dealActive]);
+    return () => window.clearTimeout(popup);
+  }, [dealActive, location.pathname]);
 
   const submitDeal = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -79,7 +89,12 @@ export default function Header() {
     ]);
     if (adminResult.status === "rejected") console.error("Offer admin lead capture failed", adminResult.reason);
     if (emailResult.status === "rejected") console.error("Offer email delivery failed", emailResult.reason);
-    setDealStatus(adminResult.status === "fulfilled" || emailResult.status === "fulfilled" ? "success" : "error");
+    const delivered = adminResult.status === "fulfilled" || emailResult.status === "fulfilled";
+    if (delivered) {
+      submittedOffer.current = true;
+      markOfferSubmitted();
+    }
+    setDealStatus(delivered ? "success" : "error");
   };
 
   useEffect(() => {
