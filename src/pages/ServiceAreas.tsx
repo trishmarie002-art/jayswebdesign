@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowRight, MapPin } from "lucide-react";
 import { stateAreas } from "../data/stateAreas";
-import { promoTitle } from "../data/promoTitles";
+import { promoTitle, serviceAreasDescription } from "../data/promoTitles";
 import ContactForm from "../components/ContactForm";
 
 export default function ServiceAreas() {
@@ -12,10 +12,10 @@ export default function ServiceAreas() {
         <title>{promoTitle("Web Design Service Areas")}</title>
         <meta property="og:title" content={promoTitle("Web Design Service Areas")} />
         <meta property="og:url" content="https://jayswebdesignservices.com/service-areas" />
-        <meta property="og:description" content="Need a professional website? Get affordable, mobile-friendly web design for your business nationwide. Request your free quote today. Call or text 830-290-5856." />
+        <meta property="og:description" content={serviceAreasDescription} />
         <meta name="twitter:title" content={promoTitle("Web Design Service Areas")} />
-        <meta name="twitter:description" content="Need a professional website? Get affordable, mobile-friendly web design for your business nationwide. Request your free quote today. Call or text 830-290-5856." />
-        <meta name="description" content="Need a professional website? Get affordable, mobile-friendly web design for your business nationwide. Request your free quote today. Call or text 830-290-5856." />
+        <meta name="twitter:description" content={serviceAreasDescription} />
+        <meta name="description" content={serviceAreasDescription} />
         <link rel="canonical" href="https://jayswebdesignservices.com/service-areas" />
       </Helmet>
 

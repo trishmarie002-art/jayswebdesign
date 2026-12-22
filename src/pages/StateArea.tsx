@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { CheckCircle2, MapPin, Phone, ArrowRight } from "lucide-react";
 import { stateAreas } from "../data/stateAreas";
-import { promoTitle } from "../data/promoTitles";
+import { promoTitle, locationDescription } from "../data/promoTitles";
 import Portfolio from "../components/Portfolio";
 import Reviews from "../components/Reviews";
 import ContactForm from "../components/ContactForm";
@@ -21,7 +21,7 @@ export default function StateArea() {
     return <Navigate to="/service-areas" replace />;
   }
 
-  const metaDescription = `Need a professional website? Get affordable, mobile-friendly web design for your ${area.state} business. Request your free quote today. Call or text 830-290-5856.`;
+  const metaDescription = locationDescription(area.state);
   const canonical = `https://jayswebdesignservices.com/${area.slug}`;
   const relatedAreas = stateAreas.filter((item) => item.slug !== area.slug);
 

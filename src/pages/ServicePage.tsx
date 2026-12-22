@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { servicePages } from "../data/servicePages";
-import { promoTitle } from "../data/promoTitles";
+import { promoTitle, serviceDescription, serviceListDescription } from "../data/promoTitles";
 import { serviceDetails } from "../data/serviceDetails";
 import ContactForm from "../components/ContactForm";
 import { ArrowRight, Phone, MessageCircle, CheckCircle2, Layout, RefreshCw, Wrench, Settings, Server, Search, MessageSquare, Globe, ShoppingCart, Target, Database, Palette, Calculator } from "lucide-react";
@@ -12,7 +12,7 @@ export default function ServicePage(){
  const item=servicePages.find(x=>x.slug===service);
  if(service&&!item)return <Navigate to="/services" replace/>;
  const title=promoTitle(item ? item.keyword : "Website Design Services");
- const description=item?item.keyword+". "+item.price+" Request a free quote. Call or text 830-290-5856.":"Explore website design, hosting, SEO, repair and custom development services. Request a free quote.";
+ const description=item ? serviceDescription(item.keyword) : serviceListDescription;
  const url=base+"/services"+(item?"/"+item.slug:"");
  const detail=item?serviceDetails[item.slug]:undefined;
  const Icon=icons[servicePages.findIndex(x=>x.slug===item?.slug)]||Layout;

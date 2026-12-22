@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Phone, Search, MapPin, Smartphone, Camera, ClipboardList } from "lucide-react";
 import { industryPages } from "../data/industryPages";
+import { industryDescription } from "../data/promoTitles";
 const groups = [
   {
     "n": "01",
@@ -194,7 +195,7 @@ export default function IndustriesPage(){
  const term=search.trim().toLowerCase();
  const filtered=groups.map(g=>({...g,businesses: g.name.toLowerCase().includes(term)?g.businesses:g.businesses.filter(x=>x.toLowerCase().includes(term))})).filter(g=>g.businesses.length);
  const title="Web Design for Service Businesses & Contractors | Jay's Web Design Services";
- const description="Custom web design for contractors, home services, automotive, professional services and small businesses nationwide. Explore industries and request a free quote.";
+ const description=industryDescription("service businesses and contractors");
  useEffect(()=>{document.title=title;},[]);
  return <div className="bg-white">
  <Helmet><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href="https://jayswebdesignservices.com/industries"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content="https://jayswebdesignservices.com/industries"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/></Helmet>

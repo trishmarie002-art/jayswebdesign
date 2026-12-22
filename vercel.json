@@ -34,7 +34,7 @@
     },
     {
       "source": "/industries",
-      "destination": "/index.html"
+      "destination": "/location-html/industries.html"
     },
     {
       "source": "/faq",
@@ -111,6 +111,406 @@
     {
       "source": "/website-audit",
       "destination": "/index.html"
+    },
+    {
+      "source": "/industries/roofing-companies",
+      "destination": "/location-html/industries--roofing-companies.html"
+    },
+    {
+      "source": "/industries/general-contractors",
+      "destination": "/location-html/industries--general-contractors.html"
+    },
+    {
+      "source": "/industries/home-remodelers",
+      "destination": "/location-html/industries--home-remodelers.html"
+    },
+    {
+      "source": "/industries/concrete-contractors",
+      "destination": "/location-html/industries--concrete-contractors.html"
+    },
+    {
+      "source": "/industries/excavation-companies",
+      "destination": "/location-html/industries--excavation-companies.html"
+    },
+    {
+      "source": "/industries/land-clearing-companies",
+      "destination": "/location-html/industries--land-clearing-companies.html"
+    },
+    {
+      "source": "/industries/demolition-contractors",
+      "destination": "/location-html/industries--demolition-contractors.html"
+    },
+    {
+      "source": "/industries/fence-installers",
+      "destination": "/location-html/industries--fence-installers.html"
+    },
+    {
+      "source": "/industries/painters",
+      "destination": "/location-html/industries--painters.html"
+    },
+    {
+      "source": "/industries/flooring-installers",
+      "destination": "/location-html/industries--flooring-installers.html"
+    },
+    {
+      "source": "/industries/drywall-contractors",
+      "destination": "/location-html/industries--drywall-contractors.html"
+    },
+    {
+      "source": "/industries/welders",
+      "destination": "/location-html/industries--welders.html"
+    },
+    {
+      "source": "/industries/glass-installers",
+      "destination": "/location-html/industries--glass-installers.html"
+    },
+    {
+      "source": "/industries/siding-contractors",
+      "destination": "/location-html/industries--siding-contractors.html"
+    },
+    {
+      "source": "/industries/gutter-installers",
+      "destination": "/location-html/industries--gutter-installers.html"
+    },
+    {
+      "source": "/industries/insulation-contractors",
+      "destination": "/location-html/industries--insulation-contractors.html"
+    },
+    {
+      "source": "/industries/masonry-contractors",
+      "destination": "/location-html/industries--masonry-contractors.html"
+    },
+    {
+      "source": "/industries/deck-builders",
+      "destination": "/location-html/industries--deck-builders.html"
+    },
+    {
+      "source": "/industries/cabinet-makers",
+      "destination": "/location-html/industries--cabinet-makers.html"
+    },
+    {
+      "source": "/industries/foundation-repair-companies",
+      "destination": "/location-html/industries--foundation-repair-companies.html"
+    },
+    {
+      "source": "/industries/plumbers",
+      "destination": "/location-html/industries--plumbers.html"
+    },
+    {
+      "source": "/industries/hvac-companies",
+      "destination": "/location-html/industries--hvac-companies.html"
+    },
+    {
+      "source": "/industries/electricians",
+      "destination": "/location-html/industries--electricians.html"
+    },
+    {
+      "source": "/industries/appliance-repair-companies",
+      "destination": "/location-html/industries--appliance-repair-companies.html"
+    },
+    {
+      "source": "/industries/water-heater-installers",
+      "destination": "/location-html/industries--water-heater-installers.html"
+    },
+    {
+      "source": "/industries/water-softener-companies",
+      "destination": "/location-html/industries--water-softener-companies.html"
+    },
+    {
+      "source": "/industries/pool-cleaning-companies",
+      "destination": "/location-html/industries--pool-cleaning-companies.html"
+    },
+    {
+      "source": "/industries/landscapers",
+      "destination": "/location-html/industries--landscapers.html"
+    },
+    {
+      "source": "/industries/tree-services",
+      "destination": "/location-html/industries--tree-services.html"
+    },
+    {
+      "source": "/industries/lawn-care-companies",
+      "destination": "/location-html/industries--lawn-care-companies.html"
+    },
+    {
+      "source": "/industries/pest-control-companies",
+      "destination": "/location-html/industries--pest-control-companies.html"
+    },
+    {
+      "source": "/industries/pressure-washing-companies",
+      "destination": "/location-html/industries--pressure-washing-companies.html"
+    },
+    {
+      "source": "/industries/house-cleaning-companies",
+      "destination": "/location-html/industries--house-cleaning-companies.html"
+    },
+    {
+      "source": "/industries/junk-removal-companies",
+      "destination": "/location-html/industries--junk-removal-companies.html"
+    },
+    {
+      "source": "/industries/handyman-services",
+      "destination": "/location-html/industries--handyman-services.html"
+    },
+    {
+      "source": "/industries/garage-door-repair-companies",
+      "destination": "/location-html/industries--garage-door-repair-companies.html"
+    },
+    {
+      "source": "/industries/snow-removal-companies",
+      "destination": "/location-html/industries--snow-removal-companies.html"
+    },
+    {
+      "source": "/industries/septic-services",
+      "destination": "/location-html/industries--septic-services.html"
+    },
+    {
+      "source": "/industries/chimney-sweep-companies",
+      "destination": "/location-html/industries--chimney-sweep-companies.html"
+    },
+    {
+      "source": "/industries/home-inspectors",
+      "destination": "/location-html/industries--home-inspectors.html"
+    },
+    {
+      "source": "/industries/auto-repair-shops",
+      "destination": "/location-html/industries--auto-repair-shops.html"
+    },
+    {
+      "source": "/industries/mobile-mechanics",
+      "destination": "/location-html/industries--mobile-mechanics.html"
+    },
+    {
+      "source": "/industries/tire-shops",
+      "destination": "/location-html/industries--tire-shops.html"
+    },
+    {
+      "source": "/industries/auto-detailers",
+      "destination": "/location-html/industries--auto-detailers.html"
+    },
+    {
+      "source": "/industries/towing-companies",
+      "destination": "/location-html/industries--towing-companies.html"
+    },
+    {
+      "source": "/industries/junk-car-buyers",
+      "destination": "/location-html/industries--junk-car-buyers.html"
+    },
+    {
+      "source": "/industries/trucking-companies",
+      "destination": "/location-html/industries--trucking-companies.html"
+    },
+    {
+      "source": "/industries/moving-companies",
+      "destination": "/location-html/industries--moving-companies.html"
+    },
+    {
+      "source": "/industries/hauling-services",
+      "destination": "/location-html/industries--hauling-services.html"
+    },
+    {
+      "source": "/industries/limousine-services",
+      "destination": "/location-html/industries--limousine-services.html"
+    },
+    {
+      "source": "/industries/auto-glass-repair-companies",
+      "destination": "/location-html/industries--auto-glass-repair-companies.html"
+    },
+    {
+      "source": "/industries/mobile-car-wash-companies",
+      "destination": "/location-html/industries--mobile-car-wash-companies.html"
+    },
+    {
+      "source": "/industries/driving-schools",
+      "destination": "/location-html/industries--driving-schools.html"
+    },
+    {
+      "source": "/industries/courier-services",
+      "destination": "/location-html/industries--courier-services.html"
+    },
+    {
+      "source": "/industries/roadside-assistance-companies",
+      "destination": "/location-html/industries--roadside-assistance-companies.html"
+    },
+    {
+      "source": "/industries/security-guard-companies",
+      "destination": "/location-html/industries--security-guard-companies.html"
+    },
+    {
+      "source": "/industries/commercial-cleaning-companies",
+      "destination": "/location-html/industries--commercial-cleaning-companies.html"
+    },
+    {
+      "source": "/industries/property-management-companies",
+      "destination": "/location-html/industries--property-management-companies.html"
+    },
+    {
+      "source": "/industries/real-estate-agents",
+      "destination": "/location-html/industries--real-estate-agents.html"
+    },
+    {
+      "source": "/industries/insurance-agencies",
+      "destination": "/location-html/industries--insurance-agencies.html"
+    },
+    {
+      "source": "/industries/accountants",
+      "destination": "/location-html/industries--accountants.html"
+    },
+    {
+      "source": "/industries/bookkeepers",
+      "destination": "/location-html/industries--bookkeepers.html"
+    },
+    {
+      "source": "/industries/law-firms",
+      "destination": "/location-html/industries--law-firms.html"
+    },
+    {
+      "source": "/industries/business-consultants",
+      "destination": "/location-html/industries--business-consultants.html"
+    },
+    {
+      "source": "/industries/staffing-agencies",
+      "destination": "/location-html/industries--staffing-agencies.html"
+    },
+    {
+      "source": "/industries/it-service-providers",
+      "destination": "/location-html/industries--it-service-providers.html"
+    },
+    {
+      "source": "/industries/marketing-agencies",
+      "destination": "/location-html/industries--marketing-agencies.html"
+    },
+    {
+      "source": "/industries/notary-services",
+      "destination": "/location-html/industries--notary-services.html"
+    },
+    {
+      "source": "/industries/translation-services",
+      "destination": "/location-html/industries--translation-services.html"
+    },
+    {
+      "source": "/industries/commercial-refrigeration-companies",
+      "destination": "/location-html/industries--commercial-refrigeration-companies.html"
+    },
+    {
+      "source": "/industries/barbershops",
+      "destination": "/location-html/industries--barbershops.html"
+    },
+    {
+      "source": "/industries/hair-salons",
+      "destination": "/location-html/industries--hair-salons.html"
+    },
+    {
+      "source": "/industries/nail-salons",
+      "destination": "/location-html/industries--nail-salons.html"
+    },
+    {
+      "source": "/industries/estheticians",
+      "destination": "/location-html/industries--estheticians.html"
+    },
+    {
+      "source": "/industries/massage-therapists",
+      "destination": "/location-html/industries--massage-therapists.html"
+    },
+    {
+      "source": "/industries/fitness-trainers",
+      "destination": "/location-html/industries--fitness-trainers.html"
+    },
+    {
+      "source": "/industries/gyms",
+      "destination": "/location-html/industries--gyms.html"
+    },
+    {
+      "source": "/industries/dental-offices",
+      "destination": "/location-html/industries--dental-offices.html"
+    },
+    {
+      "source": "/industries/chiropractors",
+      "destination": "/location-html/industries--chiropractors.html"
+    },
+    {
+      "source": "/industries/pet-groomers",
+      "destination": "/location-html/industries--pet-groomers.html"
+    },
+    {
+      "source": "/industries/pet-sitters",
+      "destination": "/location-html/industries--pet-sitters.html"
+    },
+    {
+      "source": "/industries/dog-trainers",
+      "destination": "/location-html/industries--dog-trainers.html"
+    },
+    {
+      "source": "/industries/veterinary-clinics",
+      "destination": "/location-html/industries--veterinary-clinics.html"
+    },
+    {
+      "source": "/industries/tutoring-services",
+      "destination": "/location-html/industries--tutoring-services.html"
+    },
+    {
+      "source": "/industries/childcare-centers",
+      "destination": "/location-html/industries--childcare-centers.html"
+    },
+    {
+      "source": "/industries/restaurants",
+      "destination": "/location-html/industries--restaurants.html"
+    },
+    {
+      "source": "/industries/food-trucks",
+      "destination": "/location-html/industries--food-trucks.html"
+    },
+    {
+      "source": "/industries/caterers",
+      "destination": "/location-html/industries--caterers.html"
+    },
+    {
+      "source": "/industries/bakeries",
+      "destination": "/location-html/industries--bakeries.html"
+    },
+    {
+      "source": "/industries/event-planners",
+      "destination": "/location-html/industries--event-planners.html"
+    },
+    {
+      "source": "/industries/party-rental-companies",
+      "destination": "/location-html/industries--party-rental-companies.html"
+    },
+    {
+      "source": "/industries/photographers",
+      "destination": "/location-html/industries--photographers.html"
+    },
+    {
+      "source": "/industries/wedding-venues",
+      "destination": "/location-html/industries--wedding-venues.html"
+    },
+    {
+      "source": "/industries/vacation-rental-managers",
+      "destination": "/location-html/industries--vacation-rental-managers.html"
+    },
+    {
+      "source": "/industries/dj-services",
+      "destination": "/location-html/industries--dj-services.html"
+    },
+    {
+      "source": "/industries/florists",
+      "destination": "/location-html/industries--florists.html"
+    },
+    {
+      "source": "/industries/videographers",
+      "destination": "/location-html/industries--videographers.html"
+    },
+    {
+      "source": "/industries/travel-agencies",
+      "destination": "/location-html/industries--travel-agencies.html"
+    },
+    {
+      "source": "/industries/cleaning-restoration-companies",
+      "destination": "/location-html/industries--cleaning-restoration-companies.html"
+    },
+    {
+      "source": "/industries/laundry-and-dry-cleaning-services",
+      "destination": "/location-html/industries--laundry-and-dry-cleaning-services.html"
     },
     {
       "source": "/industries/:path*",

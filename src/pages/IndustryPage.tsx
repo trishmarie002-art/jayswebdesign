@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { industryPages } from "../data/industryPages";
+import { industryDescription } from "../data/promoTitles";
 import ContactForm from "../components/ContactForm";
 const base = "https://jayswebdesignservices.com";
 const examples: Record<string,string> = {
@@ -17,7 +18,7 @@ export default function IndustryPage(){
   const item = industryPages.find(x=>x.slug===industry);
   if(!item) return <Navigate to="/industries" replace/>;
   const title = "Website Design for " + item.name + " | Jay's Web Design Services";
-  const description = "Need a professional website? Affordable, mobile-friendly web design for " + item.name.toLowerCase() + ". Get a free quote. Call or text 830-290-5856.";
+  const description = industryDescription(item.name);
   const canonical = base + "/industries/" + item.slug;
   const related = industryPages.filter(x=>x.group===item.group&&x.slug!==item.slug).slice(0,8);
   const questions = [
