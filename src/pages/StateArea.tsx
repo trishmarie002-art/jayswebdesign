@@ -12,7 +12,7 @@ export default function StateArea() {
   const { slug } = useParams<{ slug: string }>();
   const area = stateAreas.find((item) => item.slug === slug);
 
-  const pageTitle = area ? promoTitle(`Affordable Web Design in ${area.state}`) : "";
+  const pageTitle = area ? promoTitle(`Cheap & Affordable Web Design in ${area.state}`) : "";
   useEffect(() => {
     if (pageTitle) document.title = pageTitle;
   }, [pageTitle]);

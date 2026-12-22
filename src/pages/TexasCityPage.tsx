@@ -35,7 +35,7 @@ export default function TexasCityPage(){
  const {slug}=useParams<{slug:string}>();const c=texasCities.find(x=>x.slug===slug);
  if(!c)return <Navigate to="/texas-cities" replace/>;
  const label=c.name==="Reno"?c.name+" ("+c.county+" County)":c.name;
- const title="Affordable Web Design in "+label+" TX";
+ const title="Cheap & Affordable Web Design in "+label+" TX";
  const desc=`Need a professional website? Get affordable, mobile-friendly web design for your ${label}, Texas business. Request your free quote today. Call or text 830-290-5856.`;
  const related=texasCities.filter(x=>x.county===c.county&&x.slug!==c.slug).slice(0,12);
  const faqs=[

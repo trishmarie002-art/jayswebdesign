@@ -20,10 +20,10 @@ export default defineConfig(() => {
         const origin = 'https://jayswebdesignservices.com';
         const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         const pages = new Map<string, {title:string;description:string}>();
-        for (const a of stateAreas) pages.set(a.slug, {title:promoTitle('Affordable Web Design in '+a.state), description:'Need a professional website? Get affordable, mobile-friendly web design for your '+a.state+' business. Request your free quote today. Call or text 830-290-5856.'});
+        for (const a of stateAreas) pages.set(a.slug, {title:promoTitle('Cheap & Affordable Web Design in '+a.state), description:'Need a professional website? Get affordable, mobile-friendly web design for your '+a.state+' business. Request your free quote today. Call or text 830-290-5856.'});
         for (const city of texasCities) {
           const label = city.name === 'Reno' ? city.name+' ('+city.county+' County)' : city.name;
-          pages.set(city.slug,{title:promoTitle('Affordable Web Design in '+label+' TX'),description:'Need a professional website? Get affordable, mobile-friendly web design for your '+label+', Texas business. Request your free quote today. Call or text 830-290-5856.'});
+          pages.set(city.slug,{title:promoTitle('Cheap & Affordable Web Design in '+label+' TX'),description:'Need a professional website? Get affordable, mobile-friendly web design for your '+label+', Texas business. Request your free quote today. Call or text 830-290-5856.'});
         }
         pages.set(nationwideWebDesign.slug, {title:nationwideWebDesign.title, description:nationwideWebDesign.description});
         pages.set('service-areas', {title:promoTitle('Web Design Service Areas'), description:'Need a professional website? Get affordable, mobile-friendly web design for your business nationwide. Request your free quote today. Call or text 830-290-5856.'});
