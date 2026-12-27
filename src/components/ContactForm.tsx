@@ -4,12 +4,59 @@ import { Send, CheckCircle, AlertCircle, Loader2, Phone, Mail, Globe, MessageSqu
 import { useForm, ValidationError } from '@formspree/react';
 import { saveLead } from "../services/leadService";
 
+type TurnstileApi = { render: (el: HTMLElement, options: Record<string, unknown>) => string; execute: (id: string) => void; reset: (id: string) => void; remove: (id: string) => void };
+const getTurnstile = () => (window as unknown as { turnstile?: TurnstileApi }).turnstile;
+
 export default function ContactForm({ serviceArea }: { serviceArea?: string } = {}) {
   const [state, handleFormspreeSubmit] = useForm('mqegywzr');
   const testParams = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
   const formSubmitTest = testParams.get("formsubmit-test") === "1";
   const formSubmitTestSent = formSubmitTest && testParams.get("estimate") === "sent";
   const formSubmitReturn = formSubmitTest ? `${window.location.origin}${window.location.pathname}?formsubmit-test=1&estimate=sent#contact` : "";
+  const challengeRef = React.useRef<HTMLDivElement>(null);
+  const widgetRef = React.useRef<string | null>(null);
+  const pendingRef = React.useRef<{resolve: (token: string) => void; reject: (error: Error) => void} | null>(null);
+  React.useEffect(() => {
+    if (formSubmitTest) return;
+    let disposed = false;
+    const mount = () => {
+      const api = getTurnstile();
+      if (disposed || !api || !challengeRef.current || widgetRef.current !== null) return;
+      widgetRef.current = api.render(challengeRef.current, {
+        sitekey: "0x4AAAAAAHDf8_FQRpfL444j", execution: "execute", appearance: "interaction-only",
+        callback: (token: string) => pendingRef.current?.resolve(token),
+        "error-callback": () => pendingRef.current?.reject(new Error("Spam check failed")),
+        "expired-callback": () => pendingRef.current?.reject(new Error("Spam check expired"))
+      });
+    };
+    let script = document.querySelector<HTMLScriptElement>('script[src*="challenges.cloudflare.com/turnstile/"]');
+    if (!script) {
+      script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      document.head.appendChild(script);
+    }
+    script.addEventListener("load", mount);
+    mount();
+    return () => {
+      disposed = true;
+      script?.removeEventListener("load", mount);
+      if (widgetRef.current !== null) getTurnstile()?.remove(widgetRef.current);
+      widgetRef.current = null;
+    };
+  }, [formSubmitTest]);
+  const getToken = async () => {
+    const api = getTurnstile(), id = widgetRef.current;
+    if (!api || id === null) throw new Error("Spam protection is not ready");
+    return new Promise<string>((resolve, reject) => {
+      const timeout = window.setTimeout(() => { pendingRef.current = null; reject(new Error("Spam check timed out")); }, 90000);
+      pendingRef.current = {
+        resolve: token => { clearTimeout(timeout); pendingRef.current = null; resolve(token); },
+        reject: error => { clearTimeout(timeout); pendingRef.current = null; reject(error); }
+      };
+      try { api.reset(id); api.execute(id); } catch (error) { pendingRef.current.reject(new Error(String(error))); }
+    });
+  };
   const [photos, setPhotos] = useState<File[]>([]);
   const [photoError, setPhotoError] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -55,13 +102,13 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
       const result = await response.json();
       if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "FormSubmit failed");
     });
-    const hubRequest = fetch("https://jays-lead-hub.trishmarie002.workers.dev/api/submit/jays-web-design", {
+    const hubRequest = getToken().then(token => fetch("https://jays-lead-hub.trishmarie002.workers.dev/api/submit/jays-web-design", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...formData, serviceArea: serviceArea || "", source: window.location.href })
-    }).then(response => {
-      if (!response.ok) throw new Error("Lead Hub returned " + response.status);
-    }).catch(error => console.error("Lead Hub delivery failed:", error));
+      body: JSON.stringify({ ...formData, serviceArea: serviceArea || "", source: window.location.href, turnstile: token })
+    })).then(async response => {
+      if (!response.ok) throw new Error("Lead Hub: " + (await response.text()));
+    });
     const leadRequest = saveLead({
         name: formData.name,
         phone: formData.phone,
@@ -73,7 +120,8 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
         source: "contact_form"
       });
 
-    const [leadResult, emailResult, photoResult] = await Promise.allSettled([leadRequest, formspreeRequest, formSubmitRequest, hubRequest]);
+    const [leadResult, emailResult, photoResult, hubResult] = await Promise.allSettled([leadRequest, formspreeRequest, formSubmitRequest, hubRequest]);
+    if (hubResult.status === "rejected") console.error("Lead Hub delivery failed:", hubResult.reason);
     if (photos.length) {
       const transfer = new DataTransfer();
       photos.forEach(file => transfer.items.add(file));
@@ -84,7 +132,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
       return;
     }
     setUploading(false);
-    setDelivery(photoResult.status === "fulfilled" ? "sent" : "error");
+    setDelivery(hubResult.status === "fulfilled" || photoResult.status === "fulfilled" || emailResult.status === "fulfilled" ? "sent" : "error");
     if (photoResult.status === "fulfilled") setPhotos([]);
     if (leadResult.status === "rejected") {
       console.error("Admin lead capture failed:", leadResult.reason);
@@ -325,6 +373,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
                   </div>
                 </div>
               )}
+              {!formSubmitTest && <div ref={challengeRef} />}
               <button
                 disabled={state.submitting || uploading || !!photoError}
                 type="submit"
