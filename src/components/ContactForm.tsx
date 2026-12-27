@@ -15,6 +15,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
   const formSubmitReturn = formSubmitTest ? `${window.location.origin}${window.location.pathname}?formsubmit-test=1&estimate=sent#contact` : "";
   const challengeRef = React.useRef<HTMLDivElement>(null);
   const widgetRef = React.useRef<string | null>(null);
+  const tokenRef = React.useRef<{value: string; received: number} | null>(null);
   const pendingRef = React.useRef<{resolve: (token: string) => void; reject: (error: Error) => void} | null>(null);
   React.useEffect(() => {
     if (formSubmitTest) return;
@@ -23,10 +24,10 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
       const api = getTurnstile();
       if (disposed || !api || !challengeRef.current || widgetRef.current !== null) return;
       widgetRef.current = api.render(challengeRef.current, {
-        sitekey: "0x4AAAAAAHDf8_FQRpfL444j", execution: "execute", appearance: "interaction-only",
-        callback: (token: string) => pendingRef.current?.resolve(token),
-        "error-callback": () => pendingRef.current?.reject(new Error("Spam check failed")),
-        "expired-callback": () => pendingRef.current?.reject(new Error("Spam check expired"))
+        sitekey: "0x4AAAAAAHDf8_FQRpfL444j", execution: "render", appearance: "interaction-only", "refresh-expired": "auto",
+        callback: (token: string) => { if (pendingRef.current) pendingRef.current.resolve(token); else tokenRef.current = {value: token, received: Date.now()}; },
+        "error-callback": () => { tokenRef.current = null; pendingRef.current?.reject(new Error("Spam check failed")); },
+        "expired-callback": () => { tokenRef.current = null; }
       });
     };
     let script = document.querySelector<HTMLScriptElement>('script[src*="challenges.cloudflare.com/turnstile/"]');
@@ -43,18 +44,21 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
       script?.removeEventListener("load", mount);
       if (widgetRef.current !== null) getTurnstile()?.remove(widgetRef.current);
       widgetRef.current = null;
+      tokenRef.current = null;
+      pendingRef.current?.reject(new Error("Form closed"));
     };
   }, [formSubmitTest]);
   const getToken = async () => {
-    const api = getTurnstile(), id = widgetRef.current;
-    if (!api || id === null) throw new Error("Spam protection is not ready");
+    const cached = tokenRef.current;
+    tokenRef.current = null;
+    if (cached && Date.now() - cached.received < 240000) return cached.value;
     return new Promise<string>((resolve, reject) => {
-      const timeout = window.setTimeout(() => { pendingRef.current = null; reject(new Error("Spam check timed out")); }, 90000);
+      const timeout = window.setTimeout(() => { pendingRef.current = null; reject(new Error("Spam check timed out. Please try again.")); }, 30000);
       pendingRef.current = {
         resolve: token => { clearTimeout(timeout); pendingRef.current = null; resolve(token); },
         reject: error => { clearTimeout(timeout); pendingRef.current = null; reject(error); }
       };
-      try { api.reset(id); api.execute(id); } catch (error) { pendingRef.current.reject(new Error(String(error))); }
+      if (cached && widgetRef.current !== null) { try { getTurnstile()?.reset(widgetRef.current); } catch (error) { pendingRef.current?.reject(new Error(String(error))); } }
     });
   };
   const [photos, setPhotos] = useState<File[]>([]);
@@ -124,16 +128,20 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
         source: "contact_form"
       });
 
-    const [leadResult, emailResult, photoResult, hubResult] = await Promise.allSettled([leadRequest, formspreeRequest, formSubmitRequest, hubRequest]);
-    if (hubResult.status === "rejected") { console.error("Lead Hub delivery failed:", hubResult.reason); setHubError(String(hubResult.reason)); }
-    setUploading(false);
-    setDelivery(hubResult.status === "fulfilled" ? "sent" : "error");
-    if (hubResult.status === "fulfilled") setPhotos([]);
-    if (leadResult.status === "rejected") {
-      console.error("Admin lead capture failed:", leadResult.reason);
-    }
-    if (emailResult.status === "rejected") {
-      console.error("Contact email delivery failed:", emailResult.reason);
+    // Keep existing backup deliveries, but do not block the customer on them.
+    void Promise.allSettled([leadRequest, formspreeRequest, formSubmitRequest]).then(results => results.forEach((result, index) => { if (result.status === "rejected") console.error("Backup lead delivery failed", index, result.reason); }));
+    try {
+      await hubRequest;
+      setDelivery("sent");
+      setPhotos([]);
+    } catch (error) {
+      console.error("Lead Hub delivery failed:", error);
+      setHubError(String(error));
+      setDelivery("error");
+    } finally {
+      tokenRef.current = null;
+      try { if (widgetRef.current !== null) getTurnstile()?.reset(widgetRef.current); } catch (error) { console.warn("Spam check refresh failed", error); }
+      setUploading(false);
     }
   };
 
@@ -370,11 +378,11 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
               )}
               {!formSubmitTest && <div ref={challengeRef} />}
               <button
-                disabled={state.submitting || uploading || !!photoError}
+                disabled={uploading || !!photoError}
                 type="submit"
                 className="w-full btn-primary btn-glow py-4 md:py-5 rounded-xl md:rounded-2xl flex items-center justify-center gap-3 text-lg md:text-xl"
               >
-                {(state.submitting || uploading) ? (
+                {uploading ? (
                   <Loader2 className="animate-spin" />
                 ) : (
                   <>
