@@ -58,6 +58,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
     });
   };
   const [photos, setPhotos] = useState<File[]>([]);
+  const [hubError, setHubError] = useState("");
   const [photoError, setPhotoError] = useState("");
   const [uploading, setUploading] = useState(false);
   const [delivery, setDelivery] = useState<"idle" | "sent" | "error">("idle");
@@ -85,6 +86,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
     if (uploading || photoError) return;
     setUploading(true);
     setDelivery("idle");
+    setHubError("");
     const nativeForm = e.currentTarget;
 
     // Start both delivery paths immediately. The API stores the lead for the
@@ -121,7 +123,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
       });
 
     const [leadResult, emailResult, photoResult, hubResult] = await Promise.allSettled([leadRequest, formspreeRequest, formSubmitRequest, hubRequest]);
-    if (hubResult.status === "rejected") console.error("Lead Hub delivery failed:", hubResult.reason);
+    if (hubResult.status === "rejected") { console.error("Lead Hub delivery failed:", hubResult.reason); setHubError(String(hubResult.reason)); }
     if (photos.length) {
       const transfer = new DataTransfer();
       photos.forEach(file => transfer.items.add(file));
@@ -389,6 +391,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
                 )}
               </button>
 
+              {hubError && <p role="alert" className="text-amber-300 text-sm">Lead Hub: {hubError}</p>}
               <AnimatePresence>
                 {(testParams.get("photos") === "sent" || delivery === "sent" || (state.succeeded && delivery === "idle" && !uploading)) && (
                   <motion.div
