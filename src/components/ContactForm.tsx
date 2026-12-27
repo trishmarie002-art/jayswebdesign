@@ -10,6 +10,16 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
   const formSubmitTest = testParams.get("formsubmit-test") === "1";
   const formSubmitTestSent = formSubmitTest && testParams.get("estimate") === "sent";
   const formSubmitReturn = formSubmitTest ? `${window.location.origin}${window.location.pathname}?formsubmit-test=1&estimate=sent#contact` : "";
+  const [photos, setPhotos] = useState<File[]>([]);
+  const [photoError, setPhotoError] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const [delivery, setDelivery] = useState<"idle" | "sent" | "error">("idle");
+  const [previews, setPreviews] = useState<string[]>([]);
+  React.useEffect(() => {
+    const urls = photos.map(file => URL.createObjectURL(file));
+    setPreviews(urls);
+    return () => urls.forEach(url => URL.revokeObjectURL(url));
+  }, [photos]);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -25,18 +35,25 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
     // Do not create an admin lead or send a duplicate through Formspree for tests.
     if (formSubmitTest) return;
     e.preventDefault();
+    if (uploading || photoError) return;
+    setUploading(true);
+    setDelivery("idle");
 
     // Start both delivery paths immediately. The API stores the lead for the
     // admin panel, while Formspree sends the email notification backup.
     const formspreeRequest = handleFormspreeSubmit(e);
+    const payload = { ...formData, serviceArea: serviceArea || "", _subject: "New website inquiry", _template: "table" };
+    const multipart = new FormData();
+    Object.entries(payload).forEach(([key, value]) => multipart.append(key, value));
+    photos.forEach((file, i) => multipart.append("attachment" + (i + 1), file, file.name));
     const formSubmitRequest = fetch("https://formsubmit.co/ajax/jayswebdesignsa@gmail.com", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ ...formData, serviceArea: serviceArea || "", _subject: "New website inquiry", _template: "table" })
+      headers: photos.length ? { Accept: "application/json" } : { "Content-Type": "application/json", Accept: "application/json" },
+      body: photos.length ? multipart : JSON.stringify(payload)
     }).then(async response => {
       const result = await response.json();
       if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "FormSubmit failed");
-    }).catch(error => console.error("FormSubmit delivery failed:", error));
+    });
     const leadRequest = saveLead({
         name: formData.name,
         phone: formData.phone,
@@ -48,7 +65,10 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
         source: "contact_form"
       });
 
-    const [leadResult, emailResult] = await Promise.allSettled([leadRequest, formspreeRequest, formSubmitRequest]);
+    const [leadResult, emailResult, photoResult] = await Promise.allSettled([leadRequest, formspreeRequest, formSubmitRequest]);
+    setUploading(false);
+    setDelivery(photoResult.status === "fulfilled" ? "sent" : "error");
+    if (photoResult.status === "fulfilled") setPhotos([]);
     if (leadResult.status === "rejected") {
       console.error("Admin lead capture failed:", leadResult.reason);
     }
@@ -260,12 +280,34 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
                 <ValidationError prefix="Message" field="message" errors={state.errors} className="text-red-400 text-xs mt-1 ml-1" />
               </div>
 
+              {!formSubmitTest && (
+                <div className="space-y-3">
+                  <label htmlFor="project-photos" className="text-sm font-bold text-gray-400 uppercase tracking-widest">Project Photos (Optional)</label>
+                  <input id="project-photos" type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={uploading}
+                    className="block w-full text-sm text-gray-300 file:mr-4 file:rounded-lg file:border-0 file:bg-blue-600 file:px-4 file:py-3 file:text-white"
+                    onChange={e => {
+                      const next = [...photos, ...Array.from(e.target.files || [])];
+                      e.target.value = "";
+                      if (next.some(f => !["image/jpeg","image/png","image/webp"].includes(f.type)) || next.reduce((sum,f) => sum + f.size,0) > 10000000 || next.length > 10) {
+                        setPhotoError("Choose up to 10 JPG, PNG or WEBP images, totaling no more than 10 MB.");
+                        return;
+                      }
+                      setPhotoError("");
+                      setPhotos(next);
+                    }} />
+                  <p className="text-xs text-gray-400">Up to 10 photos, 10 MB combined.</p>
+                  {photoError && <p role="alert" className="text-red-400 text-sm">{photoError} <button type="button" onClick={() => setPhotoError("")}>Dismiss</button></p>}
+                  <div className="grid grid-cols-3 gap-3">
+                    {photos.map((file,i) => <div key={i} className="min-w-0"><img src={previews[i]} alt={file.name} className="w-full h-24 object-cover rounded-lg" /><button type="button" disabled={uploading} className="text-sm text-blue-300" onClick={() => {setPhotos(p => p.filter((_,j) => i !== j)); setPhotoError("");}}>Remove</button></div>)}
+                  </div>
+                </div>
+              )}
               <button
-                disabled={state.submitting}
+                disabled={state.submitting || uploading || !!photoError}
                 type="submit"
                 className="w-full btn-primary btn-glow py-4 md:py-5 rounded-xl md:rounded-2xl flex items-center justify-center gap-3 text-lg md:text-xl"
               >
-                {state.submitting ? (
+                {(state.submitting || uploading) ? (
                   <Loader2 className="animate-spin" />
                 ) : (
                   <>
@@ -276,7 +318,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
               </button>
 
               <AnimatePresence>
-                {state.succeeded && (
+                {(delivery === "sent" || (state.succeeded && delivery === "idle" && !uploading)) && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -288,7 +330,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
                   </motion.div>
                 )}
 
-                {state.errors && (
+                {(delivery === "error" || (state.errors && delivery === "idle" && !uploading)) && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -297,7 +339,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
                   >
                     <div className="flex items-center gap-3 text-red-400 bg-red-400/10 p-5 rounded-2xl border border-red-400/20">
                       <AlertCircle size={24} />
-                      <span className="font-medium">There was an issue with your submission. Please check the fields above.</span>
+                      <span className="font-medium">Email delivery could not be confirmed. Please try again or contact us directly.</span>
                     </div>
                     <a 
                       href={`mailto:jayswebdesignsa@gmail.com?subject=Project Inquiry from ${formData.name}&body=Name: ${formData.name}%0D%0APhone: ${formData.phone}%0D%0AWebsite: ${formData.website}%0D%0AMessage: ${formData.message}`}
