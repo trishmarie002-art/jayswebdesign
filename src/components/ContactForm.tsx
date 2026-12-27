@@ -43,7 +43,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
     // Start both delivery paths immediately. The API stores the lead for the
     // admin panel, while Formspree sends the email notification backup.
     const formspreeRequest = handleFormspreeSubmit(e);
-    const payload = { ...formData, serviceArea: serviceArea || "", _subject: "New website inquiry", _template: "table", _captcha: "false" };
+    const payload = { ...formData, serviceArea: serviceArea || "", _subject: "New website inquiry", _template: "table" };
     const multipart = new FormData();
     Object.entries(payload).forEach(([key, value]) => multipart.append(key, value));
     photos.forEach((file, i) => multipart.append("attachment" + (i + 1), file, file.name));
@@ -171,7 +171,6 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
           <div className="lg:w-2/3 p-8 md:p-16">
             <form onSubmit={handleSubmit} action="https://formsubmit.co/jayswebdesignsa@gmail.com" method="POST" encType="multipart/form-data" className="space-y-6 md:space-y-8">
               {!formSubmitTest && <>
-                <input type="hidden" name="_captcha" value="false" />
                 <input id="native-attachments" type="file" name="attachment" multiple hidden />
                 <input type="hidden" name="_subject" value="New website inquiry with photos" />
                 <input type="hidden" name="_template" value="table" />
