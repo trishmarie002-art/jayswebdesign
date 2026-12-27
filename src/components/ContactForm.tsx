@@ -87,7 +87,6 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
     setUploading(true);
     setDelivery("idle");
     setHubError("");
-    const nativeForm = e.currentTarget;
 
     // Start both delivery paths immediately. The API stores the lead for the
     // admin panel, while Formspree sends the email notification backup.
@@ -104,12 +103,15 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
       const result = await response.json();
       if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "FormSubmit failed");
     });
-    const hubRequest = getToken().then(token => fetch("https://leads.jayswebdesignservices.com/api/submit/jays-web-design", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...formData, serviceArea: serviceArea || "", source: window.location.href, turnstile: token })
-    })).then(async response => {
-      if (!response.ok) throw new Error("Lead Hub: " + (await response.text()));
+    const hubRequest = getToken().then(async token => {
+      const data = {...formData, serviceArea: serviceArea || "", source: "Contact form", page: window.location.href, turnstile: token};
+      const body = new FormData();
+      Object.entries(data).forEach(([k,v])=>body.append(k,v));
+      photos.forEach(file=>body.append("attachments",file,file.name));
+      const response = await fetch("https://leads.jayswebdesignservices.com/api/submit/jays-web-design", photos.length ? {method:"POST",body} : {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+      const result=await response.json();
+      if(!response.ok || !result.ok) throw new Error(result.error || "Lead Hub delivery failed");
+      if(photos.length && result.attachmentCount!==photos.length) throw new Error("Lead received but photo storage was not confirmed. Please contact us before resending.");
     });
     const leadRequest = saveLead({
         name: formData.name,
@@ -124,18 +126,9 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
 
     const [leadResult, emailResult, photoResult, hubResult] = await Promise.allSettled([leadRequest, formspreeRequest, formSubmitRequest, hubRequest]);
     if (hubResult.status === "rejected") { console.error("Lead Hub delivery failed:", hubResult.reason); setHubError(String(hubResult.reason)); }
-    if (photos.length) {
-      const transfer = new DataTransfer();
-      photos.forEach(file => transfer.items.add(file));
-      const input = nativeForm.querySelector<HTMLInputElement>("#native-attachments");
-      if (!input) { setUploading(false); setDelivery("error"); return; }
-      input.files = transfer.files;
-      HTMLFormElement.prototype.submit.call(nativeForm);
-      return;
-    }
     setUploading(false);
-    setDelivery(hubResult.status === "fulfilled" || photoResult.status === "fulfilled" || emailResult.status === "fulfilled" ? "sent" : "error");
-    if (photoResult.status === "fulfilled") setPhotos([]);
+    setDelivery(hubResult.status === "fulfilled" ? "sent" : "error");
+    if (hubResult.status === "fulfilled") setPhotos([]);
     if (leadResult.status === "rejected") {
       console.error("Admin lead capture failed:", leadResult.reason);
     }
