@@ -29,6 +29,14 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
     // Start both delivery paths immediately. The API stores the lead for the
     // admin panel, while Formspree sends the email notification backup.
     const formspreeRequest = handleFormspreeSubmit(e);
+    const formSubmitRequest = fetch("https://formsubmit.co/ajax/jayswebdesignsa@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ ...formData, serviceArea: serviceArea || "", _subject: "New website inquiry", _template: "table" })
+    }).then(async response => {
+      const result = await response.json();
+      if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "FormSubmit failed");
+    }).catch(error => console.error("FormSubmit delivery failed:", error));
     const leadRequest = saveLead({
         name: formData.name,
         phone: formData.phone,
@@ -40,19 +48,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
         source: "contact_form"
       });
 
-    const hubRequest = fetch("https://jays-lead-hub.trishmarie002.workers.dev/api/submit/jays-web-design", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...formData,
-        message: [formData.message, `Business: ${formData.businessName}`, `Website type: ${formData.websiteType}`, `Current website: ${formData.website}`, serviceArea ? `Service area: ${serviceArea}` : ""].filter(Boolean).join("\n"),
-        source: window.location.href
-      })
-    }).then(async response => {
-      if (!response.ok) throw new Error(`Lead Hub returned ${response.status}`);
-    });
-    const [leadResult, emailResult, hubResult] = await Promise.allSettled([leadRequest, formspreeRequest, hubRequest]);
-    if (hubResult.status === "rejected") console.error("Lead Hub delivery failed:", hubResult.reason);
+    const [leadResult, emailResult] = await Promise.allSettled([leadRequest, formspreeRequest, formSubmitRequest]);
     if (leadResult.status === "rejected") {
       console.error("Admin lead capture failed:", leadResult.reason);
     }
