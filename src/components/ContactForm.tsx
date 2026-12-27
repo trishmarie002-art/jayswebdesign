@@ -38,6 +38,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
     if (uploading || photoError) return;
     setUploading(true);
     setDelivery("idle");
+    const nativeForm = e.currentTarget;
 
     // Start both delivery paths immediately. The API stores the lead for the
     // admin panel, while Formspree sends the email notification backup.
@@ -46,7 +47,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
     const multipart = new FormData();
     Object.entries(payload).forEach(([key, value]) => multipart.append(key, value));
     photos.forEach((file, i) => multipart.append("attachment" + (i + 1), file, file.name));
-    const formSubmitRequest = fetch("https://formsubmit.co/ajax/jayswebdesignsa@gmail.com", {
+    const formSubmitRequest = photos.length ? Promise.resolve() : fetch("https://formsubmit.co/ajax/jayswebdesignsa@gmail.com", {
       method: "POST",
       headers: photos.length ? { Accept: "application/json" } : { "Content-Type": "application/json", Accept: "application/json" },
       body: photos.length ? multipart : JSON.stringify(payload)
@@ -66,6 +67,15 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
       });
 
     const [leadResult, emailResult, photoResult] = await Promise.allSettled([leadRequest, formspreeRequest, formSubmitRequest]);
+    if (photos.length) {
+      const transfer = new DataTransfer();
+      photos.forEach(file => transfer.items.add(file));
+      const input = nativeForm.querySelector<HTMLInputElement>("#native-attachments");
+      if (!input) { setUploading(false); setDelivery("error"); return; }
+      input.files = transfer.files;
+      HTMLFormElement.prototype.submit.call(nativeForm);
+      return;
+    }
     setUploading(false);
     setDelivery(photoResult.status === "fulfilled" ? "sent" : "error");
     if (photoResult.status === "fulfilled") setPhotos([]);
@@ -159,7 +169,13 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
 
           {/* Right Side - Form */}
           <div className="lg:w-2/3 p-8 md:p-16">
-            <form onSubmit={handleSubmit} action={formSubmitTest ? "https://formsubmit.co/jayswebdesignsa@gmail.com" : undefined} method={formSubmitTest ? "POST" : undefined} className="space-y-6 md:space-y-8">
+            <form onSubmit={handleSubmit} action="https://formsubmit.co/jayswebdesignsa@gmail.com" method="POST" encType="multipart/form-data" className="space-y-6 md:space-y-8">
+              {!formSubmitTest && <>
+                <input id="native-attachments" type="file" name="attachment" multiple hidden />
+                <input type="hidden" name="_subject" value="New website inquiry with photos" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_next" value={typeof window !== "undefined" ? window.location.origin + window.location.pathname + "?photos=sent#contact" : ""} />
+              </>}
               {formSubmitTest && (
                 <>
                   <div className="rounded-xl border border-blue-400/30 bg-blue-500/10 text-blue-100 p-4 text-sm" role="status">
@@ -318,7 +334,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
               </button>
 
               <AnimatePresence>
-                {(delivery === "sent" || (state.succeeded && delivery === "idle" && !uploading)) && (
+                {(testParams.get("photos") === "sent" || delivery === "sent" || (state.succeeded && delivery === "idle" && !uploading)) && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
