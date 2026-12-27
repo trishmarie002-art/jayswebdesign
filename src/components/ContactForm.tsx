@@ -6,6 +6,10 @@ import { saveLead } from "../services/leadService";
 
 export default function ContactForm({ serviceArea }: { serviceArea?: string } = {}) {
   const [state, handleFormspreeSubmit] = useForm('mqegywzr');
+  const testParams = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
+  const formSubmitTest = testParams.get("formsubmit-test") === "1";
+  const formSubmitTestSent = formSubmitTest && testParams.get("estimate") === "sent";
+  const formSubmitReturn = formSubmitTest ? `${window.location.origin}${window.location.pathname}?formsubmit-test=1&estimate=sent#contact` : "";
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -17,6 +21,9 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
   });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    // Owner-requested test mode sends a native FormSubmit POST (with CAPTCHA).
+    // Do not create an admin lead or send a duplicate through Formspree for tests.
+    if (formSubmitTest) return;
     e.preventDefault();
 
     // Start both delivery paths immediately. The API stores the lead for the
@@ -124,7 +131,18 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
 
           {/* Right Side - Form */}
           <div className="lg:w-2/3 p-8 md:p-16">
-            <form onSubmit={handleSubmit} className="space-y-6 md:space-y-8">
+            <form onSubmit={handleSubmit} action={formSubmitTest ? "https://formsubmit.co/jaywebdesignsa@gmail.com" : undefined} method={formSubmitTest ? "POST" : undefined} className="space-y-6 md:space-y-8">
+              {formSubmitTest && (
+                <>
+                  <div className="rounded-xl border border-blue-400/30 bg-blue-500/10 text-blue-100 p-4 text-sm" role="status">
+                    {formSubmitTestSent ? "FormSubmit returned a successful test confirmation. Check your inbox to confirm delivery." : "FormSubmit test mode. Use sample details only. This test sends directly by email and does not enter your admin lead database."}
+                  </div>
+                  <input type="hidden" name="_subject" value="TEST: Jay's Web Design FormSubmit activation" />
+                  <input type="hidden" name="_template" value="table" />
+                  <input type="hidden" name="_next" value={formSubmitReturn} />
+                  <input name="_honey" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
+                </>
+              )}
               {serviceArea && <input type="hidden" name="serviceArea" value={serviceArea} />}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                 <div className="space-y-2 md:space-y-3">
@@ -243,7 +261,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
                   <Loader2 className="animate-spin" />
                 ) : (
                   <>
-                    {serviceArea ? "Get My FREE Website Quote" : "Submit Form"}
+                    {formSubmitTest ? "Send FormSubmit Test" : serviceArea ? "Get My FREE Website Quote" : "Submit Form"}
                     <Send size={22} />
                   </>
                 )}
