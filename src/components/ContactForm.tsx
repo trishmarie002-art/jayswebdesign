@@ -104,7 +104,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
       const result = await response.json();
       if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "FormSubmit failed");
     });
-    const hubRequest = getToken().then(token => fetch("https://jays-lead-hub.trishmarie002.workers.dev/api/submit/jays-web-design", {
+    const hubRequest = getToken().then(token => fetch("https://leads.jayswebdesignservices.com/api/submit/jays-web-design", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...formData, serviceArea: serviceArea || "", source: window.location.href, turnstile: token })
