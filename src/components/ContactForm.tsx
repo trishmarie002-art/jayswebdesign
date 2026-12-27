@@ -40,7 +40,19 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
         source: "contact_form"
       });
 
-    const [leadResult, emailResult] = await Promise.allSettled([leadRequest, formspreeRequest]);
+    const hubRequest = fetch("https://jays-lead-hub.trishmarie002.workers.dev/api/submit/jays-web-design", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...formData,
+        message: [formData.message, `Business: ${formData.businessName}`, `Website type: ${formData.websiteType}`, `Current website: ${formData.website}`, serviceArea ? `Service area: ${serviceArea}` : ""].filter(Boolean).join("\n"),
+        source: window.location.href
+      })
+    }).then(async response => {
+      if (!response.ok) throw new Error(`Lead Hub returned ${response.status}`);
+    });
+    const [leadResult, emailResult, hubResult] = await Promise.allSettled([leadRequest, formspreeRequest, hubRequest]);
+    if (hubResult.status === "rejected") console.error("Lead Hub delivery failed:", hubResult.reason);
     if (leadResult.status === "rejected") {
       console.error("Admin lead capture failed:", leadResult.reason);
     }
@@ -86,13 +98,13 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
               </p>
               
               <div className="space-y-6 md:space-y-8">
-                <a href="mailto:jaywebdesignsa@gmail.com" className="flex items-center gap-4 md:gap-5 group">
+                <a href="mailto:jayswebdesignsa@gmail.com" className="flex items-center gap-4 md:gap-5 group">
                   <div className="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-xl md:rounded-2xl flex items-center justify-center group-hover:bg-white group-hover:text-blue-600 transition-all">
                     <Mail size={20} />
                   </div>
                   <div>
                     <p className="text-blue-200 text-[10px] font-bold uppercase tracking-wider">Email Me</p>
-                    <p className="font-bold text-base md:text-lg break-all">jaywebdesignsa@gmail.com</p>
+                    <p className="font-bold text-base md:text-lg break-all">jayswebdesignsa@gmail.com</p>
                   </div>
                 </a>
                 <a href="tel:8302905856" className="flex items-center gap-4 md:gap-5 group">
@@ -131,7 +143,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
 
           {/* Right Side - Form */}
           <div className="lg:w-2/3 p-8 md:p-16">
-            <form onSubmit={handleSubmit} action={formSubmitTest ? "https://formsubmit.co/jaywebdesignsa@gmail.com" : undefined} method={formSubmitTest ? "POST" : undefined} className="space-y-6 md:space-y-8">
+            <form onSubmit={handleSubmit} action={formSubmitTest ? "https://formsubmit.co/jayswebdesignsa@gmail.com" : undefined} method={formSubmitTest ? "POST" : undefined} className="space-y-6 md:space-y-8">
               {formSubmitTest && (
                 <>
                   <div className="rounded-xl border border-blue-400/30 bg-blue-500/10 text-blue-100 p-4 text-sm" role="status">
@@ -292,7 +304,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
                       <span className="font-medium">There was an issue with your submission. Please check the fields above.</span>
                     </div>
                     <a 
-                      href={`mailto:jaywebdesignsa@gmail.com?subject=Project Inquiry from ${formData.name}&body=Name: ${formData.name}%0D%0APhone: ${formData.phone}%0D%0AWebsite: ${formData.website}%0D%0AMessage: ${formData.message}`}
+                      href={`mailto:jayswebdesignsa@gmail.com?subject=Project Inquiry from ${formData.name}&body=Name: ${formData.name}%0D%0APhone: ${formData.phone}%0D%0AWebsite: ${formData.website}%0D%0AMessage: ${formData.message}`}
                       className="w-full bg-white text-black font-bold py-4 rounded-2xl transition-all flex items-center justify-center gap-3 hover:bg-gray-200"
                     >
                       Send via Email App
