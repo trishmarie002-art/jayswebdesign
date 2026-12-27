@@ -7,6 +7,23 @@ import { cn } from "@/src/lib/utils";
 import Logo from "./Logo";
 import { Link, useLocation } from "react-router-dom";
 
+type DealTurnstile = {render:(el:HTMLElement,options:Record<string,unknown>)=>string;execute:(id:string)=>void;remove:(id:string)=>void};
+const dealApi = () => (window as unknown as {turnstile?:DealTurnstile}).turnstile;
+async function dealToken(el:HTMLElement):Promise<string>{
+  if(!dealApi()){
+    let script=document.querySelector<HTMLScriptElement>('script[src*="challenges.cloudflare.com/turnstile/"]');
+    if(!script){script=document.createElement("script");script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";script.async=true;document.head.appendChild(script);}
+    await new Promise<void>((resolve,reject)=>{const start=Date.now();const timer=window.setInterval(()=>{if(dealApi()){clearInterval(timer);resolve();}else if(Date.now()-start>15000){clearInterval(timer);reject(new Error("Spam protection unavailable"));}},100);});
+  }
+  const api=dealApi()!;
+  return new Promise<string>((resolve,reject)=>{
+    let id:string|undefined;
+    const finish=(token?:string)=>{clearTimeout(timer);if(id!==undefined)api.remove(id);if(token)resolve(token);else reject(new Error("Spam check failed"));};
+    const timer=window.setTimeout(()=>finish(),90000);
+    try{id=api.render(el,{sitekey:"0x4AAAAAAHDf8_FQRpfL444j",execution:"execute",appearance:"interaction-only",callback:(token:string)=>finish(token),"error-callback":()=>finish(),"expired-callback":()=>finish()});api.execute(id);}catch{finish();}
+  });
+}
+
 const OFFER_END = Date.parse("2027-01-01T00:00:00-06:00");
 const OFFER_SUBMITTED_KEY = "jay-end-of-year-2026-offer-submitted";
 function offerSubmitted() {
@@ -32,6 +49,7 @@ export default function Header() {
   const location = useLocation();
   const [dealActive, setDealActive] = useState(() => Date.now() < OFFER_END);
   const [dealStatus, setDealStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const dealChallenge = useRef<HTMLDivElement>(null);
   const dealDialog = useRef<HTMLDialogElement>(null);
   const dealButton = useRef<HTMLButtonElement>(null);
   const shownForPage = useRef(false);
@@ -76,7 +94,8 @@ export default function Header() {
     if (!name || !email || !phone || !businessName) { setDealStatus("error"); return; }
     const message = "End-of-Year Website Blowout — $150 five-page website + $25/month hosting. Offer ends December 31, 2026. Requested from " + location.pathname;
     setDealStatus("sending");
-    const [adminResult, emailResult] = await Promise.allSettled([
+    const [hubResult, adminResult, emailResult] = await Promise.allSettled([
+      (async()=>{if(!dealChallenge.current)throw new Error("Spam check unavailable");const token=await dealToken(dealChallenge.current);const response=await fetch("https://leads.jayswebdesignservices.com/api/submit/jays-web-design",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,phone,businessName,websiteType:"Business Site",message,source:"End-of-Year Website Blowout",page:window.location.href,turnstile:token})});if(!response.ok)throw new Error(await response.text());})(),
       saveLead({ name, email, phone, businessName, websiteType: "Business Site", projectDescription: message, source: "contact_form" }),
       fetch("https://formspree.io/f/mqegywzr", {
         method: "POST",
@@ -89,7 +108,8 @@ export default function Header() {
     ]);
     if (adminResult.status === "rejected") console.error("Offer admin lead capture failed", adminResult.reason);
     if (emailResult.status === "rejected") console.error("Offer email delivery failed", emailResult.reason);
-    const delivered = adminResult.status === "fulfilled" || emailResult.status === "fulfilled";
+    if (hubResult.status === "rejected") console.error("Offer Lead Hub delivery failed", hubResult.reason);
+    const delivered = hubResult.status === "fulfilled" || adminResult.status === "fulfilled" || emailResult.status === "fulfilled";
     if (delivered) {
       submittedOffer.current = true;
       markOfferSubmitted();
@@ -163,6 +183,7 @@ export default function Header() {
                     </label>
                   ))}
                 </div>
+                <div ref={dealChallenge} />
                 <button type="submit" disabled={dealStatus === "sending"} className="w-full rounded-xl bg-amber-300 hover:bg-amber-200 disabled:opacity-60 px-4 py-3 font-extrabold text-slate-950 transition-colors">{dealStatus === "sending" ? "Sending your request…" : "Claim My $150 Website Deal"}</button>
                 {dealStatus === "error" && <p role="alert" className="text-sm text-red-300">Your request could not be sent. Please try again or call <a className="underline" href="tel:8302905856">(830) 290-5856</a>.</p>}
                 <p className="text-center text-xs text-slate-300">No payment required to submit. We'll contact you about your website.</p>
