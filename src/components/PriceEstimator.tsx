@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { useForm, ValidationError } from "@formspree/react";
-import { useRef } from "react";
+import { useLeadCaptcha } from "../components/useLeadCaptcha";
 import { Calculator, CheckCircle2, Loader2, Send, Sparkles } from "lucide-react";
 import { saveLead } from "../services/leadService";
 
@@ -21,18 +21,14 @@ export default function PriceEstimator() {
   const [maintenance, setMaintenance] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [state, handleFormspreeSubmit] = useForm("mqegywzr");
-  const challenge=useRef<HTMLDivElement>(null);
+  const {challenge,getToken,resetCaptcha}=useLeadCaptcha();
   const [hubBusy,setHubBusy]=useState(false);
   const [hubSent,setHubSent]=useState(false);
   const [hubError,setHubError]=useState("");
   async function sendHub(payload: Record<string,string>){
-    const w=window as any;
-    if(!w.turnstile){await new Promise<void>((resolve,reject)=>{let script=document.querySelector<HTMLScriptElement>('script[src*="challenges.cloudflare.com/turnstile/"]');const timer=window.setTimeout(()=>reject(new Error("Security check unavailable")),15000);const done=()=>{clearTimeout(timer);resolve()};if(!script){script=document.createElement("script");script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";script.async=true;script.addEventListener("load",done,{once:true});document.head.appendChild(script)}else{script.addEventListener("load",done,{once:true});if(w.turnstile)done()}})}
-    if(!challenge.current||!w.turnstile)throw new Error("Security check unavailable");
-    let id:string|undefined;let timer:number|undefined;
-    try{const token=await new Promise<string>((resolve,reject)=>{timer=window.setTimeout(()=>reject(new Error("Security check timed out")),90000);id=w.turnstile.render(challenge.current,{sitekey:"0x4AAAAAAHDf8_FQRpfL444j",execution:"execute",appearance:"interaction-only",callback:resolve,"error-callback":()=>reject(new Error("Security check failed")),"expired-callback":()=>reject(new Error("Security check expired"))});w.turnstile.execute(id)});
+    try{const token=await getToken();
     const response=await fetch("https://leads.jayswebdesignservices.com/api/submit/jays-web-design",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,page:window.location.href,turnstile:token})});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"Unable to send request");
-    }finally{clearTimeout(timer);if(id!==undefined)w.turnstile.remove(id)}
+    }finally{resetCaptcha()}
   }
   const [formData, setFormData] = useState({
     name: "",
@@ -63,8 +59,7 @@ export default function PriceEstimator() {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if(hubBusy)return;setHubBusy(true);setHubError("");
-    try {
-      await saveLead({
+    void saveLead({
         name: formData.name,
         phone: formData.phone,
         businessName: formData.businessName,
@@ -72,11 +67,8 @@ export default function PriceEstimator() {
         email: formData.email,
         projectDescription: estimateSummary,
         source: "price_estimator",
-      });
-    } catch (error) {
-      console.error("Estimator lead save failed but continuing with Formspree:", error);
-    }
-    await handleFormspreeSubmit(event).catch(()=>{});
+      }).catch(error=>console.error("Estimator backup lead save failed",error));
+    void handleFormspreeSubmit(event).catch(error=>console.error("Estimator backup delivery failed",error));
     try{await sendHub({...formData,websiteType:selectedPackage.name,message:estimateSummary,source:"Price estimator"});setHubSent(true)}catch(e){setHubError(e instanceof Error?e.message:"Lead Hub delivery failed")}finally{setHubBusy(false)}
   };
 
@@ -254,11 +246,11 @@ export default function PriceEstimator() {
                   className="w-full border border-gray-200 rounded-xl px-4 py-3 focus:border-blue-500 outline-none"
                 />
                 <div ref={challenge}/>{hubError && <p role="alert" className="text-red-600 text-sm">{hubError}</p>}<button
-                  disabled={(state.submitting || hubBusy)}
+                  disabled={hubBusy}
                   type="submit"
                   className="w-full btn-primary btn-glow py-4 rounded-xl font-bold flex items-center justify-center gap-2"
                 >
-                  {(state.submitting || hubBusy) ? <Loader2 className="animate-spin" size={21} /> : <><Send size={19} /> Send My Estimate</>}
+                  {hubBusy ? <Loader2 className="animate-spin" size={21} /> : <><Send size={19} /> Send My Estimate</>}
                 </button>
               </form>
             )}
