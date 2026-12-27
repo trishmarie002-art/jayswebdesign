@@ -55,6 +55,13 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
       const result = await response.json();
       if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "FormSubmit failed");
     });
+    const hubRequest = fetch("https://jays-lead-hub.trishmarie002.workers.dev/api/submit/jays-web-design", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...formData, serviceArea: serviceArea || "", source: window.location.href })
+    }).then(response => {
+      if (!response.ok) throw new Error("Lead Hub returned " + response.status);
+    }).catch(error => console.error("Lead Hub delivery failed:", error));
     const leadRequest = saveLead({
         name: formData.name,
         phone: formData.phone,
@@ -66,7 +73,7 @@ export default function ContactForm({ serviceArea }: { serviceArea?: string } = 
         source: "contact_form"
       });
 
-    const [leadResult, emailResult, photoResult] = await Promise.allSettled([leadRequest, formspreeRequest, formSubmitRequest]);
+    const [leadResult, emailResult, photoResult] = await Promise.allSettled([leadRequest, formspreeRequest, formSubmitRequest, hubRequest]);
     if (photos.length) {
       const transfer = new DataTransfer();
       photos.forEach(file => transfer.items.add(file));
